@@ -165,13 +165,16 @@
         }
       }
 
-      if (texts.length && !reducedMotion && !mobileWhyLayout.matches) {
-        // desktop orbit mode: absolute positioning + scroll-driven opacity
-        scrollSection.classList.add('js-orbit');
+      if (texts.length && !reducedMotion) {
+        // desktop (> 720px) = orbit mode: absolute positioning + scroll-driven opacity;
+        // mobile = fade-in mode: CSS hides the copy under .js-fade until is-lit.
+        // The mode follows the viewport, so rotating a tablet or resizing the
+        // window across 720px never leaves the copy in the wrong layout.
         let ticking = false;
 
         const update = () => {
           ticking = false;
+          if (!scrollSection.classList.contains('js-orbit')) return;
           const rect = scrollSection.getBoundingClientRect();
           const range = Math.max(1, scrollSection.offsetHeight - window.innerHeight);
           const p = Math.min(1, Math.max(0, -rect.top / range));
@@ -212,12 +215,36 @@
           }
         };
 
+        const applyMode = () => {
+          if (mobileWhyLayout.matches) {
+            scrollSection.classList.remove('js-orbit');
+            scrollSection.classList.add('js-fade');
+            // drop the inline values written by orbit mode
+            texts.forEach((text) => {
+              text.style.opacity = '';
+              text.style.filter = '';
+              text.style.zIndex = '';
+            });
+            scrollSection.style.removeProperty('--why-orbit-angle');
+            scrollSection.style.removeProperty('--why-light-collapse');
+            scrollSection.style.removeProperty('--why-light-opacity');
+            if (orbit) delete orbit.dataset.active;
+            if (progress) progress.style.transform = '';
+          } else {
+            scrollSection.classList.remove('js-fade');
+            scrollSection.classList.add('js-orbit');
+            update();
+          }
+        };
+
         window.addEventListener('scroll', requestUpdate, { passive: true });
         window.addEventListener('resize', requestUpdate, { passive: true });
-        update();
-      } else if (texts.length && !reducedMotion) {
-        // mobile fade-in mode: CSS hides the copy under .js-fade until is-lit
-        scrollSection.classList.add('js-fade');
+        if (mobileWhyLayout.addEventListener) {
+          mobileWhyLayout.addEventListener('change', applyMode);
+        } else {
+          mobileWhyLayout.addListener(applyMode);
+        }
+        applyMode();
       }
     }
   });

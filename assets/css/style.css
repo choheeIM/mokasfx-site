@@ -3302,7 +3302,11 @@ img.partner-card-media {
   height: min(58vh, 560px);
   margin: 0;
   position: absolute;
-  left: 62%;
+  /* Place the pivot so the active (unrotated) copy is centred at every
+     width: pivot = 50% + |orbit offset| + half the copy width, and the
+     pivot sits 32% of the box width right of the box centre (82% − 50%).
+     Equals the original 62% at a 1440px viewport. */
+  left: calc(50% - var(--why-orbit-offset, 0px) + min(600px, 76vw) / 2 - min(760px, 72vw) * .32);
   top: 52%;
   display: block;
   transform: translate(-50%, -50%) rotate(var(--why-orbit-angle, -34deg));

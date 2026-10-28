@@ -149,6 +149,7 @@
         let tabH = 56;
         let parked = []; // parked Y per card, in stage coordinates
         let shifts = []; // stage's upward shift once each card is active
+        let enter = []; // Y each card waits at before sliding in, in stage coordinates
         let ticking = false;
 
         const update = () => {
@@ -169,7 +170,7 @@
           cards.forEach((card, i) => {
             const w = windows[i];
             const slideT = slideTs[i];
-            const y = i === 0 ? parked[0] : stageH + (parked[i] - stageH) * slideT;
+            const y = i === 0 ? parked[0] : enter[i] + (parked[i] - enter[i]) * slideT;
             card.style.transform = `translate3d(-50%, ${y.toFixed(1)}px, 0)`;
 
             if (w && slideT > 0) shift = shifts[i - 1] + (shifts[i] - shifts[i - 1]) * slideT;
@@ -226,6 +227,12 @@
           // bookmark tabs from here on.
           shifts = cards.map((_, i) => (i === 0 ? 0 : headH + HEAD_GAP));
           stageH = parked[lastIndex] + cardH + HEAD_GAP;
+          // Waiting cards sit below the visible stage. On tall, narrow
+          // viewports (tablets) the width caps the card size, so stageH alone
+          // would leave them peeking in at the bottom; start each one at least
+          // at the stage's bottom edge for the shift in place when it arrives.
+          const stageViewH = stage.clientHeight;
+          enter = cards.map((_, i) => (i === 0 ? parked[0] : Math.max(stageH, shifts[i - 1] + stageViewH)));
 
           inner.style.height = `${stageH}px`;
           cards.forEach((card) => {
