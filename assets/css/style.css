@@ -2930,6 +2930,10 @@ img.partner-card-media {
 }
 .home-faq-item p strong { color: var(--c-accent); font-weight: 600; }
 
+/* Same FAQ under the product listing grids; the collection section above
+   already supplies the gap, so skip the second .section top padding. */
+.products-faq-section { padding-top: 0; }
+
 .home-reveal {
   opacity: 0;
   transform: translateY(26px);

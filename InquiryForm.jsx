@@ -74,7 +74,7 @@ export default function InquiryForm({ onSubmit }) {
     } catch (error) {
       setStatus({
         type: "error",
-        message: "Submission failed. Please try again or email info@mokalite.com.",
+        message: "Submission failed. Please try again or email info@mokalites.com.",
       });
     } finally {
       setSubmitting(false);

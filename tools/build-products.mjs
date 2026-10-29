@@ -93,6 +93,8 @@ const ALL_LISTING = {
   titleBase: "Stage Lighting Products",
   description:
     "Browse MOKA LITE professional stage lighting products including beam lights, wash lights, lasers, waterproof fixtures, LED dance floors and LED screens.",
+  faqTitle: catalog.allProducts?.faqTitle,
+  faq: catalog.allProducts?.faq,
 };
 
 const productsIn = (slug) => PRODUCTS.filter((p) => p.categories.includes(slug));
@@ -250,7 +252,7 @@ function footer(prefix) {
         <a href="${prefix}index.html" class="footer-logo"><img src="${prefix}assets/img/mokasfx-logo.png" alt="MOKA LITE"></a>
         <ul class="footer-contact-list">
           <li><span aria-hidden="true">☎</span> WhatsApp: +86 18998818260</li>
-          <li><span aria-hidden="true">✉</span> <a href="mailto:info@mokalite.com">info@mokalite.com</a></li>
+          <li><span aria-hidden="true">✉</span> <a href="mailto:info@mokalites.com">info@mokalites.com</a></li>
           <li><span aria-hidden="true">📍</span> 501, Building N, No. 46 Shangsheng East St, Baiyun District, Guangzhou, Guangdong, China 510440</li>
         </ul>
         <div class="footer-socials">
@@ -314,6 +316,31 @@ function productCard(prefix, product) {
               <a class="product-card-link" href="${detail}">View Details <span aria-hidden="true">&rarr;</span></a>
             </div>
           </article>`;
+}
+
+/** Optional FAQ below the grid, on every page of that listing: a category's
+ *  `faq` or the hub's `allProducts.faq` in products.json. Markup, styling
+ *  and reveal animation match the home FAQ (index.html #faq); listings
+ *  without `faq` render nothing. */
+function faqSection(listing) {
+  const faq = (listing.faq || []).filter((item) => item.question?.trim() && item.answer?.trim());
+  if (!faq.length) return "";
+  const items = faq.map((item, i) => `      <div class="home-faq-item home-reveal" style="--i:${i}">
+        <h3>${esc(item.question)}</h3>
+        <p>${esc(item.answer)}</p>
+      </div>`).join("\n\n");
+  return `<section class="section home-faq-section products-faq-section" id="faq" aria-labelledby="products-faq-title">
+    <div class="container">
+      <div class="home-faq-head home-reveal">
+        <span class="eyebrow">FAQ</span>
+        <h2 id="products-faq-title">${esc(listing.faqTitle || `${listing.label} FAQ`)}</h2>
+      </div>
+
+      <div class="home-faq">
+${items}
+      </div>
+    </div>
+  </section>`;
 }
 
 /** Static prev/next + numbered pagination for a listing. */
@@ -420,6 +447,7 @@ function listingPage(listing, page) {
     page < totalPages ? `<link rel="next" href="${SITE_URL}/${urlPathFor(slug, page + 1)}">` : "",
   ].filter(Boolean).join("\n");
 
+  const faq = faqSection(listing);
   const cards = items.map((p) => productCard(prefix, p)).join("\n          ");
   const gridContent = items.length
     ? cards
@@ -516,7 +544,7 @@ ${header(prefix, slug)}
       ${pagination(prefix, slug, page, totalPages)}
     </div>
   </section>
-</main>
+${faq ? `\n  ${faq}\n` : ""}</main>
 
 <!-- ============================ FOOTER ============================ -->
 ${footer(prefix)}
@@ -524,7 +552,7 @@ ${footer(prefix)}
 <script src="${prefix}assets/js/vendor/lenis.1.3.11.min.js?v=2"></script>
 <script src="${prefix}assets/js/core/smooth-scroll.js"></script>
 <script src="${prefix}assets/js/core/site.js"></script>
-</body>
+${faq ? `<script src="${prefix}assets/js/components/faq-reveal.js"></script>\n` : ""}</body>
 </html>
 `;
 }

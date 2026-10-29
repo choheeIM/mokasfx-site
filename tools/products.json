@@ -1,6 +1,19 @@
 {
   "_comment": "Single source of truth for the product catalog. Category pages, pagination, counts, JSON-LD, sitemap-products.xml and the WP-import CSV are all generated from this file by tools/build-products.mjs — never edit site/products*.html by hand. A product belongs to multiple categories by listing them in `categories` (first entry = primary, used for ordering and the card's main label). status: \"real\" ships to WordPress later; \"placeholder\" is local test data only and must NOT be imported.",
 
+  "_allProducts_comment": "FAQ for the all-products hub (products.html and products/page/N/). Same rules as a category `faq`: omit it and the section is not rendered. Placeholder copy of the home FAQ until real hub questions are written.",
+  "allProducts": {
+    "faqTitle": "Stage Lighting Products FAQ",
+    "faq": [
+      { "question": "Do you provide lighting design or only equipment?", "answer": "We provide both. MOKA LITE supports lighting design, fixture selection, system configuration, equipment supply, and technical support." },
+      { "question": "What information is needed for a lighting solution?", "answer": "Venue dimensions, stage size, mounting height, venue type, required effects, project schedule, drawings, and budget are helpful." },
+      { "question": "Can I purchase equipment without a complete lighting design?", "answer": "Yes. Existing equipment lists and specifications can also be supplied directly." },
+      { "question": "What types of projects do you support?", "answer": "Livehouses, events, clubs, banquet halls, wedding halls, nightclubs, and other entertainment lighting applications. Contact us if you have a stage lighting project or need a customized lighting solution." },
+      { "question": "How long does a typical project take?", "answer": "A typical project takes about one month before delivery. The actual timeline depends on project complexity and approval speed." },
+      { "question": "How long do you provide after-sales support?", "answer": "We provide one year of after-sales support for supplied lighting equipment." }
+    ]
+  },
+
   "categories": [
     {
       "slug": "waterproof-light",
@@ -8,7 +21,16 @@
       "group": "Stage Lights",
       "blurb": "IP-rated housings, sealed optics and touring-ready output for outdoor stages.",
       "title": "Waterproof Stage Lights — IP65 Outdoor Lighting Fixtures | MOKA LITE",
-      "description": "IP65 waterproof moving heads, beams and washes for outdoor concerts, festivals and open-air installations. Sealed optics, die-cast housings and tour-ready rigging from MOKA LITE."
+      "description": "IP65 waterproof moving heads, beams and washes for outdoor concerts, festivals and open-air installations. Sealed optics, die-cast housings and tour-ready rigging from MOKA LITE.",
+      "_faq_comment": "Optional per-category FAQ under the grid; omit `faq` and the section is not rendered. Placeholder copy of the home FAQ until real waterproof questions are written.",
+      "faq": [
+        { "question": "Do you provide lighting design or only equipment?", "answer": "We provide both. MOKA LITE supports lighting design, fixture selection, system configuration, equipment supply, and technical support." },
+        { "question": "What information is needed for a lighting solution?", "answer": "Venue dimensions, stage size, mounting height, venue type, required effects, project schedule, drawings, and budget are helpful." },
+        { "question": "Can I purchase equipment without a complete lighting design?", "answer": "Yes. Existing equipment lists and specifications can also be supplied directly." },
+        { "question": "What types of projects do you support?", "answer": "Livehouses, events, clubs, banquet halls, wedding halls, nightclubs, and other entertainment lighting applications. Contact us if you have a stage lighting project or need a customized lighting solution." },
+        { "question": "How long does a typical project take?", "answer": "A typical project takes about one month before delivery. The actual timeline depends on project complexity and approval speed." },
+        { "question": "How long do you provide after-sales support?", "answer": "We provide one year of after-sales support for supplied lighting equipment." }
+      ]
     },
     {
       "slug": "beam-light",
