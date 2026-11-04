@@ -54,8 +54,7 @@
     // ----- Products overview accordion -----
     // Opening a category also cross-fades the visual to that category's
     // product image (matched by data-category on both sides). One category
-    // always stays open: closing all would shorten the visual and rescale
-    // the cover-fit image.
+    // always stays open so the visual always matches an open category.
     const accItems = document.querySelectorAll('.products-accordion-item');
     const overviewImgs = document.querySelectorAll('.products-overview-img');
     accItems.forEach((item) => {

@@ -11,21 +11,14 @@ const urlPathFor = (slug, page) =>
   slug === "all" ? (page === 1 ? "products.html" : `products/page/${page}/index.html`)
                  : (page === 1 ? `products/${slug}/index.html` : `products/${slug}/page/${page}/index.html`);
 
-const listings = [["all", "All Products"], ...data.categories.map((c) => [c.slug, c.label])];
+const listings = ["all", ...data.categories.map((c) => c.slug)];
 const totalIn = (slug) => (slug === "all" ? data.products.length : data.products.filter((p) => p.categories.includes(slug)).length);
 
-for (const [slug, label] of listings) {
+for (const slug of listings) {
   const total = totalIn(slug);
   const pages = Math.ceil(total / PAGE);
 
-  // 1. filter-bar counts on page 1 must match the data for every category
-  const html = readFileSync(join(SITE, urlPathFor(slug, 1)), "utf8");
-  const bar = Object.fromEntries([...html.matchAll(/products-filter-link[^>]*>([^<]+)<span>(\d+)<\/span>/g)].map((m) => [m[1], +m[2]]));
-  for (const [s, l] of listings) {
-    if (bar[l] !== totalIn(s)) { console.log("COUNT MISMATCH", slug, "page, filter", l, "page:", bar[l], "data:", totalIn(s)); fail = 1; }
-  }
-
-  // 2. every page: card count, "Showing x-y of z", no duplicate cards
+  // 1. every page: card count, "Showing x-y of z", no duplicate cards
   for (let pg = 1; pg <= pages; pg += 1) {
     const h = readFileSync(join(SITE, urlPathFor(slug, pg)), "utf8");
     const names = [...h.matchAll(/itemprop="name">([^<]+)</g)].map((m) => m[1]);
@@ -39,7 +32,7 @@ for (const [slug, label] of listings) {
   }
 }
 
-// 3. multi-mapping spot checks
+// 2. multi-mapping spot checks
 const spot = [
   ["moka-beam-demo-x380-wp", "BEAM DEMO X380 WP", ["beam-light", "waterproof-light"]],
   ["moka-hybrid-demo-bsw-600-wp", "HYBRID DEMO BSW 600 WP", ["beam-light", "wash-light", "waterproof-light"]],

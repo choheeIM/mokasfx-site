@@ -677,61 +677,6 @@ function hero(prefix, listing, crumbs) {
   </section>`;
 }
 
-/** B2B inquiry section — same markup and style as the homepage. */
-function inquirySection() {
-  return `<section class="section inquiry-section" id="b2b-inquiry" aria-labelledby="b2b-inquiry-title">
-  <div class="container inquiry-layout">
-    <div class="inquiry-copy">
-      <span class="eyebrow">B2B Inquiry</span>
-      <h2 id="b2b-inquiry-title">Tell Us About Your Lighting Project</h2>
-      <p>Whether you need a complete stage lighting solution or complete set lighting equipment, send us your requirements and our team will help evaluate the right approach.</p>
-      <p>Project Type ·  Venue Size · Required Effects · Schedule · Budget</p>
-    </div>
-
-    <form class="inquiry-form" data-inquiry-form novalidate>
-      <div class="form-feedback" data-form-feedback role="status" aria-live="polite"></div>
-
-      <div class="inquiry-field row-2">
-        <div class="field-control">
-          <label for="blog-inquiry-name">Name <span class="required" aria-hidden="true">*</span></label>
-          <input id="blog-inquiry-name" name="name" type="text" autocomplete="name" placeholder="Your full name" required data-error-required="Please enter your name.">
-          <p class="field-error" data-error-for="name"></p>
-        </div>
-        <div class="field-control">
-          <label for="blog-inquiry-country">Country <span class="required" aria-hidden="true">*</span></label>
-          <input id="blog-inquiry-country" name="country" type="text" autocomplete="country-name" placeholder="Enter your country / region">
-          <p class="field-error" data-error-for="country"></p>
-        </div>
-      </div>
-
-      <div class="inquiry-field row-2">
-        <div class="field-control">
-          <label for="blog-inquiry-phone">Phone <span class="required" aria-hidden="true">*</span></label>
-          <input id="blog-inquiry-phone" name="phone" type="tel" autocomplete="tel" placeholder="(+xx)" required data-error-required="Please enter your phone number." data-error-format="Use an international phone format, for example +86 189 9881 8260.">
-          <p class="field-error" data-error-for="phone"></p>
-        </div>
-        <div class="field-control">
-          <label for="blog-inquiry-email">Email <span class="required" aria-hidden="true">*</span></label>
-          <input id="blog-inquiry-email" name="email" type="email" autocomplete="email" placeholder="name@company.com" required data-error-required="Please enter your email." data-error-format="Please enter a valid email address.">
-          <p class="field-error" data-error-for="email"></p>
-        </div>
-      </div>
-
-      <div class="inquiry-field">
-        <label for="blog-inquiry-details">Project Details <span class="required" aria-hidden="true">*</span></label>
-        <textarea id="blog-inquiry-details" name="projectDetails" rows="5" placeholder="Tell us the product type, quantity, event date, venue size or special requirements." required data-error-required="Please describe your project details."></textarea>
-        <p class="field-error" data-error-for="projectDetails"></p>
-      </div>
-
-      <div class="form-submit-row">
-        <button class="btn btn-primary" type="submit" data-submit-label="Send Inquiry">Send Inquiry</button>
-        <p>Required fields are marked with <span class="required" aria-hidden="true">*</span>.</p>
-      </div>
-    </form>
-  </div>
-</section>`;
-}
-
 /** Two-state category switch — each state links to its own static page. */
 function categorySwitch(prefix, activeSlug) {
   const stateClass = activeSlug === "blog" ? " blog-switch--guides" : "";
@@ -949,14 +894,10 @@ ${topicTabs(listing)}
   </section>
 </main>
 
-<!-- ============================ B2B INQUIRY ============================ -->
-${inquirySection()}
-
 <!-- ============================ FOOTER ============================ -->
 ${footer(prefix)}
 <script src="${prefix}assets/js/core/utils.js"></script>
 <script src="${prefix}assets/js/core/site.js"></script>${listing.filterable ? `\n<script src="${prefix}assets/js/pages/blog.js"></script>` : ""}
-<script src="${prefix}assets/js/forms/inquiry-form.js"></script>
 </body>
 </html>
 `;
@@ -1147,14 +1088,10 @@ ${body}
   </nav>
 </main>
 
-<!-- ============================ B2B INQUIRY ============================ -->
-${inquirySection()}
-
 <!-- ============================ FOOTER ============================ -->
 ${footer(prefix)}
 <script src="${prefix}assets/js/core/utils.js"></script>
 <script src="${prefix}assets/js/core/site.js"></script>
-<script src="${prefix}assets/js/forms/inquiry-form.js"></script>
 <script>(function(){var t=document.querySelector(".article-toc-toggle"),l=document.getElementById("article-toc-list");if(!t||!l)return;t.addEventListener("click",function(){var wasHidden=l.hidden;l.hidden=!wasHidden;t.setAttribute("aria-expanded",wasHidden?"true":"false");t.textContent=wasHidden?"[ hide ]":"[ show ]";});})();</script>
 </body>
 </html>

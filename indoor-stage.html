@@ -168,7 +168,7 @@
       <p class="sd-hero-audience">For event production companies, rental suppliers and stage lighting integrators.</p>
 
       <div class="sd-hero-actions">
-        <a class="btn btn-primary" href="#sd-inquiry">Get a Custom Lighting Plan &amp; Quote <span aria-hidden="true">&rarr;</span></a>
+        <a class="btn btn-primary" href="contact.html#inquiry" data-inquiry-modal-open aria-haspopup="dialog">Get a Custom Lighting Plan &amp; Quote <span aria-hidden="true">&rarr;</span></a>
         <a class="btn btn-ghost" href="#zone-plan">View Example Zone Plan <span aria-hidden="true">&darr;</span></a>
       </div>
 
@@ -608,7 +608,7 @@
           <h3>Want this system drawn for your stage?</h3>
           <p>Send your stage dimensions and show dates &mdash; a sales engineer replies with a zone plan and quotation.</p>
         </div>
-        <a class="btn btn-primary" href="#sd-inquiry">Get a Custom Lighting Plan &amp; Quote <span aria-hidden="true">&rarr;</span></a>
+        <a class="btn btn-primary" href="contact.html#inquiry" data-inquiry-modal-open aria-haspopup="dialog">Get a Custom Lighting Plan &amp; Quote <span aria-hidden="true">&rarr;</span></a>
       </div>
     </div>
   </div>
@@ -1249,59 +1249,60 @@
     </div>
   </section>
 
-  <!-- ============================ CTA INQUIRY ============================ -->
-  <section class="section inquiry-section" id="sd-inquiry" aria-labelledby="sd-inquiry-title">
-    <div class="container inquiry-layout">
-      <div class="inquiry-copy">
-        <span class="eyebrow">B2B Inquiry</span>
-        <h2 id="sd-inquiry-title">Tell Us About Your Lighting Project</h2>
-        <p>Whether you need a complete stage lighting solution or complete set lighting equipment, send us your requirements and our team will help evaluate the right approach.</p>
-        <p>Project Type ·  Venue Size · Required Effects · Schedule · Budget</p>
-      </div>
-
-      <form class="inquiry-form" data-inquiry-form novalidate>
-        <div class="form-feedback" data-form-feedback role="status" aria-live="polite"></div>
-
-        <div class="inquiry-field row-2">
-          <div class="field-control">
-            <label for="sd-inquiry-name">Name <span class="required" aria-hidden="true">*</span></label>
-            <input id="sd-inquiry-name" name="name" type="text" autocomplete="name" placeholder="Your full name" required data-error-required="Please enter your name.">
-            <p class="field-error" data-error-for="name"></p>
-          </div>
-          <div class="field-control">
-            <label for="sd-inquiry-country">Country <span class="required" aria-hidden="true">*</span></label>
-            <input id="sd-inquiry-country" name="country" type="text" autocomplete="country-name" placeholder="Enter your country / region">
-            <p class="field-error" data-error-for="country"></p>
-          </div>
-        </div>
-
-        <div class="inquiry-field row-2">
-          <div class="field-control">
-            <label for="sd-inquiry-phone">Phone <span class="required" aria-hidden="true">*</span></label>
-            <input id="sd-inquiry-phone" name="phone" type="tel" autocomplete="tel" placeholder="(+xx)" required data-error-required="Please enter your phone number." data-error-format="Use an international phone format, for example +86 189 9881 8260.">
-            <p class="field-error" data-error-for="phone"></p>
-          </div>
-          <div class="field-control">
-            <label for="sd-inquiry-email">Email <span class="required" aria-hidden="true">*</span></label>
-            <input id="sd-inquiry-email" name="email" type="email" autocomplete="email" placeholder="name@company.com" required data-error-required="Please enter your email." data-error-format="Please enter a valid email address.">
-            <p class="field-error" data-error-for="email"></p>
-          </div>
-        </div>
-
-        <div class="inquiry-field">
-          <label for="sd-inquiry-details">Project Details <span class="required" aria-hidden="true">*</span></label>
-          <textarea id="sd-inquiry-details" name="projectDetails" rows="5" placeholder="Tell us the product type, quantity, event date, venue size or special requirements." required data-error-required="Please describe your project details."></textarea>
-          <p class="field-error" data-error-for="projectDetails"></p>
-        </div>
-
-        <div class="form-submit-row">
-          <button class="btn btn-primary" type="submit" data-submit-label="Send Inquiry">Send Inquiry</button>
-          <p>Required fields are marked with <span class="required" aria-hidden="true">*</span>.</p>
-        </div>
-      </form>
-    </div>
-  </section>
 </main>
+
+<!-- ============================ INQUIRY MODAL ============================ -->
+<!-- Opened by [data-inquiry-modal-open] links (inquiry-modal.js); without JS those links go to contact.html#inquiry. -->
+<dialog class="inquiry-modal" id="inquiry-modal" aria-labelledby="inquiry-modal-title" data-inquiry-modal>
+  <div class="inquiry-modal-head">
+    <div>
+      <span class="eyebrow">B2B Inquiry</span>
+      <h2 id="inquiry-modal-title">Tell Us About Your Lighting Project</h2>
+      <p>Project Type ·  Venue Size · Required Effects · Schedule · Budget</p>
+    </div>
+    <button class="inquiry-modal-close" type="button" aria-label="Close" data-inquiry-modal-close><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+  </div>
+  <form class="inquiry-form" data-inquiry-form novalidate>
+    <div class="form-feedback" data-form-feedback role="status" aria-live="polite"></div>
+
+    <div class="inquiry-field row-2">
+      <div class="field-control">
+        <label for="modal-inquiry-name">Name <span class="required" aria-hidden="true">*</span></label>
+        <input id="modal-inquiry-name" name="name" type="text" autocomplete="name" placeholder="Your full name" required data-error-required="Please enter your name.">
+        <p class="field-error" data-error-for="name"></p>
+      </div>
+      <div class="field-control">
+        <label for="modal-inquiry-country">Country <span class="required" aria-hidden="true">*</span></label>
+        <input id="modal-inquiry-country" name="country" type="text" autocomplete="country-name" placeholder="Enter your country / region">
+        <p class="field-error" data-error-for="country"></p>
+      </div>
+    </div>
+
+    <div class="inquiry-field row-2">
+      <div class="field-control">
+        <label for="modal-inquiry-phone">Phone <span class="required" aria-hidden="true">*</span></label>
+        <input id="modal-inquiry-phone" name="phone" type="tel" autocomplete="tel" placeholder="(+xx)" required data-error-required="Please enter your phone number." data-error-format="Use an international phone format, for example +86 189 9881 8260.">
+        <p class="field-error" data-error-for="phone"></p>
+      </div>
+      <div class="field-control">
+        <label for="modal-inquiry-email">Email <span class="required" aria-hidden="true">*</span></label>
+        <input id="modal-inquiry-email" name="email" type="email" autocomplete="email" placeholder="name@company.com" required data-error-required="Please enter your email." data-error-format="Please enter a valid email address.">
+        <p class="field-error" data-error-for="email"></p>
+      </div>
+    </div>
+
+    <div class="inquiry-field">
+      <label for="modal-inquiry-details">Project Details <span class="required" aria-hidden="true">*</span></label>
+      <textarea id="modal-inquiry-details" name="projectDetails" rows="5" placeholder="Tell us the product type, quantity, event date, venue size or special requirements." required data-error-required="Please describe your project details."></textarea>
+      <p class="field-error" data-error-for="projectDetails"></p>
+    </div>
+
+    <div class="form-submit-row">
+      <button class="btn btn-primary" type="submit" data-submit-label="Send Inquiry">Send Inquiry</button>
+      <p>Required fields are marked with <span class="required" aria-hidden="true">*</span>.</p>
+    </div>
+  </form>
+</dialog>
 
 <!-- ============================ FOOTER ============================ -->
 <footer class="site-footer">
@@ -1357,6 +1358,7 @@
 <script src="assets/js/core/utils.js"></script>
 <script src="assets/js/core/site.js"></script>
 <script src="assets/js/forms/inquiry-form.js"></script>
+<script src="assets/js/components/inquiry-modal.js"></script>
 <script src="assets/js/solution-detail.js"></script>
 </body>
 </html>

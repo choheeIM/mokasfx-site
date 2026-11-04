@@ -504,84 +504,6 @@
   font-variant-numeric: tabular-nums;
 }
 
-/* ---------- final CTA: blurred photo with soft transitions ---------- */
-.pjd-cta {
-  position: relative;
-  overflow: hidden;
-  padding: var(--sp-24) 0;
-}
-.pjd-cta-bg {
-  position: absolute;
-  inset: -48px; /* hide blur edge bleed */
-  background: url("../img/projects/banquet-hall-new-york-hero.webp") center 30% / cover no-repeat;
-  filter: blur(22px) brightness(0.62);
-}
-.pjd-cta::before {
-  /* white content dissolves into the blurred photo */
-  content: "";
-  position: absolute;
-  inset: 0 0 auto;
-  height: 190px;
-  background: linear-gradient(180deg, #ffffff 0%, rgba(255, 255, 255, 0) 100%);
-  z-index: 1;
-}
-.pjd-cta::after {
-  /* blurred photo dissolves into the dark footer */
-  content: "";
-  position: absolute;
-  inset: auto 0 0;
-  height: 170px;
-  background: linear-gradient(0deg, var(--c-bg) 0%, rgba(27, 27, 27, 0) 100%);
-  z-index: 1;
-}
-.pjd-cta .container { position: relative; z-index: 2; }
-.pjd-cta-panel {
-  max-width: 780px;
-  margin: 0 auto;
-  padding: var(--sp-12) var(--sp-10);
-  text-align: center;
-  border-radius: 16px;
-  background: rgba(17, 17, 17, 0.42);
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.35);
-}
-.pjd-cta-panel .eyebrow { color: var(--c-accent); justify-content: center; }
-.pjd-cta-panel .eyebrow::before { background: var(--c-accent); }
-.pjd-cta-panel h2 {
-  margin: var(--sp-3) 0 0;
-  font-size: clamp(26px, 3vw, 38px);
-  line-height: 1.18;
-  letter-spacing: -0.01em;
-  color: #fff;
-}
-.pjd-cta-panel p {
-  max-width: 58ch;
-  margin: var(--sp-4) auto 0;
-  font-size: var(--fs-16);
-  line-height: 1.7;
-  color: rgba(255, 255, 255, 0.82);
-}
-.pjd-cta-form {
-  margin-top: var(--sp-8);
-  text-align: left;
-}
-.pjd-cta-panel .inquiry-form .field-error {
-  max-width: none;
-  margin: 6px 0 0;
-  font-size: var(--fs-12);
-  line-height: 1.45;
-  color: #ffaaaa;
-}
-.pjd-cta-panel .inquiry-form .form-submit-row p {
-  max-width: none;
-  margin: 0;
-  font-size: var(--fs-12);
-  line-height: 1.7;
-  color: var(--c-text-mute);
-}
-
 /* ---------- scroll reveal ---------- */
 .pjd-reveal {
   opacity: 0;
@@ -607,8 +529,6 @@
   .pjd-equip-btn--prev { left: calc(50% - 54px); }
   .pjd-equip-btn--next { right: calc(50% - 54px); }
   .pjd-gallery-btn { width: 40px; height: 40px; }
-  .pjd-cta { padding: var(--sp-20) 0; }
-  .pjd-cta-panel { padding: var(--sp-8) var(--sp-5); }
 }
 @media (prefers-reduced-motion: reduce) {
   .pjd-reveal { opacity: 1; transform: none; transition: none; }

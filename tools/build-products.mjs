@@ -9,7 +9,7 @@
  *   site/products/<slug>/page/<n>/index.html    -> category listing, page n
  *
  * Many-to-many mapping: a product lists every category it belongs to in its
- * `categories` array (first = primary). Category pages, filter-bar counts,
+ * `categories` array (first = primary). Category pages, counts,
  * pagination and JSON-LD all derive from that, so a waterproof beam appears
  * on both /products/beam-light/ and /products/waterproof-light/ from one entry.
  *
@@ -291,18 +291,6 @@ function footer(prefix) {
 </footer>`;
 }
 
-/** Horizontal category bar rendered above every listing grid. */
-function filterBar(prefix, activeSlug) {
-  const link = (slug, label, count) => {
-    const active = slug === activeSlug;
-    return `      <a class="products-filter-link${active ? " is-active" : ""}" href="${prefix}${urlPathFor(slug, 1)}"${active ? ' aria-current="page"' : ""}>${label}<span>${count}</span></a>`;
-  };
-  return `<nav class="products-filter-bar" aria-label="Product categories">
-${link("all", "All Products", PRODUCTS.length)}
-${CATEGORIES.map((c) => link(c.slug, c.label, productsIn(c.slug).length)).join("\n")}
-    </nav>`;
-}
-
 function productCard(prefix, product) {
   const detail = `${prefix}flat-par-light-p-12-pulse-1818-x6.html`;
   const labels = categoryLabels(product).join(" · ");
@@ -525,17 +513,11 @@ ${header(prefix, slug)}
 
   ${breadcrumb(crumbs, prefix)}
 
-  <section class="section products-collection" aria-labelledby="products-collection-title">
+  <section class="section products-collection">
     <div class="container">
       <div class="products-collection-head">
-        <div>
-          <span class="eyebrow">${listing.group}</span>
-          <h2 id="products-collection-title">${listing.label}</h2>
-        </div>
         <p>${countText}</p>
       </div>
-
-      ${filterBar(prefix, slug)}
 
       <div class="products-grid">
           ${gridContent}
