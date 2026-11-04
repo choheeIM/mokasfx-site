@@ -102,8 +102,10 @@
     // ----- Solutions stack: pinned stage, full-image bookmark stacking -----
     // Progressive enhancement over the CSS sticky-stack fallback. Card one
     // scrolls in naturally and rests fully visible beneath the section head
-    // by the time the stage pins. Each following card then slides up while
-    // an inner slider (head + tab row + cards) shifts up by transform to make
+    // by the time the stage pins. A short scroll then triggers each following
+    // card, whose entry plays as a timed animation (not tied 1:1 to the
+    // wheel, so it stays smooth however coarse the wheel steps are): it
+    // slides up while an inner slider (head + tab row + cards) shifts up by transform to make
     // room — the head scrolls away under the site header, the arriving card
     // is always shown in full, and the covered cards park as a row of
     // bookmark tabs above the active card. All cards keep the image's 16:9
@@ -127,20 +129,17 @@
 
         const lastIndex = cards.length - 1;
         const tabs = cards.map((card) => card.querySelector('.solution-stack-tab'));
-        // Sine in-out: peak mid-slide velocity is ~1.6x the average, versus
-        // 3x for cubic — the card handoff reads calmer at the same length.
-        const easeInOut = (t) => -(Math.cos(Math.PI * t) - 1) / 2;
+        // Cubic ease-out: the card answers the scroll at once, then lands softly.
+        const easeOut = (t) => 1 - Math.pow(1 - t, 3);
         const clamp01 = (t) => Math.min(1, Math.max(0, t));
         const HEAD_GAP = 20;
-
-        // Slide windows per card (progress along the pinned range). Card one
-        // never slides — it rests below the head from the start; each
-        // following card rises inside its own segment, with dwell on both
-        // sides so every card gets a moment fully visible.
-        const seg = 1 / Math.max(1, lastIndex);
-        const windows = cards.map((_, i) =>
-          i === 0 ? null : [(i - 1) * seg + seg * 0.1, i * seg - seg * 0.1]
-        );
+        // Pinned scroll distance per arriving card (fraction of the viewport
+        // below the header), and how far into that step the entry triggers.
+        const STEP_VH = 0.5;
+        const TRIGGER_PX = 60;
+        // Length of one card's entry; a jump over several cards (fast
+        // scrolling) takes a little longer, not N times as long.
+        const STEP_MS = 850;
 
         let headerH = 76;
         let viewH = 0;
@@ -150,30 +149,32 @@
         let parked = []; // parked Y per card, in stage coordinates
         let shifts = []; // stage's upward shift once each card is active
         let enter = []; // Y each card waits at before sliding in, in stage coordinates
+        let stepPx = 1; // pinned scroll distance per arriving card
         let ticking = false;
 
-        const update = () => {
-          ticking = false;
-          if (!solutionSection.classList.contains('is-live')) return;
-          const scrollRange = Math.max(1, track.offsetHeight - stage.offsetHeight);
-          const p = clamp01(-track.getBoundingClientRect().top / scrollRange);
+        // Arrival state in card units: 0 = only card one shown, lastIndex =
+        // every card parked. `goal` follows the scroll position in steps;
+        // `shown` eases toward it over time and drives the render.
+        let shown = 0;
+        let goal = 0;
+        let tweenFrom = 0;
+        let tweenStart = 0;
+        let tweenDur = 0;
+        let tweenFrame = 0; // pending rAF id while the entry animation runs
 
+        const render = () => {
           // Card one's rise (the stage shifting up) and card two's slide-in
-          // run together over the same window; later windows only slide,
-          // since the stage stays put once the head has scrolled away.
-          const slideTs = cards.map((_, i) => {
-            const w = windows[i];
-            return w ? easeInOut(clamp01((p - w[0]) / (w[1] - w[0]))) : 0;
-          });
+          // run together; later cards only slide, since the stage stays put
+          // once the head has scrolled away.
+          const slideTs = cards.map((_, i) => (i === 0 ? 0 : clamp01(shown - (i - 1))));
 
           let shift = shifts[0];
           cards.forEach((card, i) => {
-            const w = windows[i];
             const slideT = slideTs[i];
             const y = i === 0 ? parked[0] : enter[i] + (parked[i] - enter[i]) * slideT;
             card.style.transform = `translate3d(-50%, ${y.toFixed(1)}px, 0)`;
 
-            if (w && slideT > 0) shift = shifts[i - 1] + (shifts[i] - shifts[i - 1]) * slideT;
+            if (i > 0 && slideT > 0) shift = shifts[i - 1] + (shifts[i] - shifts[i - 1]) * slideT;
 
             // The tab appears once the card is pinned: for covered cards as
             // the next card slides over them, for the last card as it parks.
@@ -191,6 +192,39 @@
           // The whole inner slider (head + tab row + cards) shifts up by a
           // transform — compositor-only, no layout work per scroll frame.
           inner.style.transform = `translate3d(0, ${(-shift).toFixed(1)}px, 0)`;
+        };
+
+        const tick = (now) => {
+          tweenFrame = 0;
+          if (!solutionSection.classList.contains('is-live')) return;
+          const t = clamp01((now - tweenStart) / tweenDur);
+          shown = tweenFrom + (goal - tweenFrom) * easeOut(t);
+          render();
+          if (t < 1) tweenFrame = window.requestAnimationFrame(tick);
+        };
+
+        // Card i (1..lastIndex) arrives once the pinned scroll passes the
+        // start of its step plus a short trigger distance — one light wheel
+        // gesture — and leaves again when scrolled back above that point.
+        const goalFromScroll = () => {
+          const scrolled = -track.getBoundingClientRect().top;
+          let n = 0;
+          for (let i = 1; i <= lastIndex; i += 1) {
+            if (scrolled >= (i - 1) * stepPx + TRIGGER_PX) n = i;
+          }
+          return n;
+        };
+
+        const update = () => {
+          ticking = false;
+          if (!solutionSection.classList.contains('is-live')) return;
+          const next = goalFromScroll();
+          if (next === goal) return;
+          tweenFrom = shown;
+          goal = next;
+          tweenStart = window.performance.now();
+          tweenDur = Math.max(1, STEP_MS * Math.sqrt(Math.abs(goal - tweenFrom)));
+          if (!tweenFrame) tweenFrame = window.requestAnimationFrame(tick);
         };
 
         const layout = () => {
@@ -242,10 +276,16 @@
             card.style.height = `${cardH}px`;
           });
 
-          // Pinned scroll range: ~1.2 viewports per arriving card so each
-          // slide gets a heavier, more deliberate feel.
-          track.style.height = `${Math.round(stage.offsetHeight + viewH * 1.2 * lastIndex)}px`;
-          update();
+          // Pinned scroll range: a short step per arriving card — the entry
+          // itself is timed, so the scroll only has to trigger it.
+          stepPx = Math.max(TRIGGER_PX * 2, Math.round(viewH * STEP_VH));
+          track.style.height = `${Math.round(stage.offsetHeight + stepPx * lastIndex)}px`;
+          // Layout changes (load, resize) land on the scroll state directly.
+          window.cancelAnimationFrame(tweenFrame);
+          tweenFrame = 0;
+          goal = goalFromScroll();
+          shown = goal;
+          render();
         };
 
         const requestUpdate = () => {
