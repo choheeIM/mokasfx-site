@@ -48,6 +48,13 @@
       } else {
         let ticking = false;
 
+        // Fully transparent mask: take it out of rendering altogether. A
+        // full-viewport gradient layer otherwise keeps being repainted and
+        // composited on every scroll frame below the hero.
+        const hideMask = (hidden) => {
+          if (scrollLightMask.hidden !== hidden) scrollLightMask.hidden = hidden;
+        };
+
         const setMask = (opacity, spotSize, featherScale, warm = 0, rim = 0) => {
           const featherSoft = 8 * featherScale;
           const featherMid = 24 * featherScale;
@@ -70,7 +77,7 @@
           if (!active) {
             // No light animation on mobile
             categoriesStage.classList.remove("is-hidden");
-            setMask(0, maxSpotSize, 1);
+            hideMask(true);
             return;
           }
 
@@ -85,6 +92,7 @@
           // The categories section reaches its pin exactly when the blackout
           // scroll distance ends (it overlaps the hero stage by one viewport).
           if (catRect.top > 0) {
+            hideMask(false);
             categoriesStage.classList.add("is-hidden");
             scrollLightMask.style.setProperty("--scroll-spot-x", "50%");
             scrollLightMask.style.setProperty("--scroll-spot-y", "48%");
@@ -111,6 +119,10 @@
           categoriesStage.classList.remove("is-hidden");
           const pinDistance = Math.max(0, categoriesStage.offsetHeight - viewportH);
           const pinProgress = clamp(-catRect.top / Math.max(1, pinDistance));
+          // The flashlight has fully opened (mask opacity 0): nothing left to
+          // draw for the rest of the page.
+          hideMask(pinProgress >= 1);
+          if (pinProgress >= 1) return;
 
           if (factoryText) {
             const textRect = factoryText.getBoundingClientRect();

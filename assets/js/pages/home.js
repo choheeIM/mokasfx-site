@@ -331,7 +331,7 @@
     // ----- Video facade -----
     // No iframe exists until the visitor clicks play: wheel scrolling passes
     // over the frame freely (an embedded iframe swallows wheel events and
-    // stalls Lenis), and YouTube's player JS only downloads on intent.
+    // stalls scrolling), and YouTube's player JS only downloads on intent.
     const videoGate = document.querySelector('[data-video-gate]');
     if (videoGate) {
       videoGate.addEventListener('click', () => {

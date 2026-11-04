@@ -955,8 +955,6 @@ ${inquirySection()}
 <!-- ============================ FOOTER ============================ -->
 ${footer(prefix)}
 <script src="${prefix}assets/js/core/utils.js"></script>
-<script src="${prefix}assets/js/vendor/lenis.1.3.11.min.js?v=2"></script>
-<script src="${prefix}assets/js/core/smooth-scroll.js"></script>
 <script src="${prefix}assets/js/core/site.js"></script>${listing.filterable ? `\n<script src="${prefix}assets/js/pages/blog.js"></script>` : ""}
 <script src="${prefix}assets/js/forms/inquiry-form.js"></script>
 </body>
@@ -1155,8 +1153,6 @@ ${inquirySection()}
 <!-- ============================ FOOTER ============================ -->
 ${footer(prefix)}
 <script src="${prefix}assets/js/core/utils.js"></script>
-<script src="${prefix}assets/js/vendor/lenis.1.3.11.min.js?v=2"></script>
-<script src="${prefix}assets/js/core/smooth-scroll.js"></script>
 <script src="${prefix}assets/js/core/site.js"></script>
 <script src="${prefix}assets/js/forms/inquiry-form.js"></script>
 <script>(function(){var t=document.querySelector(".article-toc-toggle"),l=document.getElementById("article-toc-list");if(!t||!l)return;t.addEventListener("click",function(){var wasHidden=l.hidden;l.hidden=!wasHidden;t.setAttribute("aria-expanded",wasHidden?"true":"false");t.textContent=wasHidden?"[ hide ]":"[ show ]";});})();</script>

@@ -549,8 +549,6 @@ ${faq ? `\n  ${faq}\n` : ""}</main>
 <!-- ============================ FOOTER ============================ -->
 ${footer(prefix)}
 <script src="${prefix}assets/js/core/utils.js"></script>
-<script src="${prefix}assets/js/vendor/lenis.1.3.11.min.js?v=2"></script>
-<script src="${prefix}assets/js/core/smooth-scroll.js"></script>
 <script src="${prefix}assets/js/core/site.js"></script>
 ${faq ? `<script src="${prefix}assets/js/components/faq-reveal.js"></script>\n` : ""}</body>
 </html>

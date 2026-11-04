@@ -130,15 +130,10 @@
       const headerH = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--header-h")) || 0;
       const offset = headerH + 24;
       if (head.getBoundingClientRect().top >= offset) return;
-      const smoothScroll = window.MokaLightSmoothScroll;
-      if (!reducedMotion && smoothScroll && smoothScroll.active) {
-        smoothScroll.scrollTo(head, { offset: -offset });
-      } else {
-        window.scrollTo({
-          top: head.getBoundingClientRect().top + window.scrollY - offset,
-          behavior: reducedMotion ? "auto" : "smooth",
-        });
-      }
+      window.scrollTo({
+        top: head.getBoundingClientRect().top + window.scrollY - offset,
+        behavior: reducedMotion ? "auto" : "smooth",
+      });
     };
 
     tabs.forEach((tab) => {
