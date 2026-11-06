@@ -424,8 +424,8 @@ const POST_CONTENT = {
 <table>
 <thead><tr><th>Venue</th><th>Trim height</th><th>Goal</th><th>Starting point</th></tr></thead>
 <tbody>
-<tr><td>Club DJ booth</td><td>4–6 m</td><td>Aerial beams over the crowd</td><td>2° beam movers, e.g. our <a href="@ROOT@/products/beam-light/">beam light range</a></td></tr>
-<tr><td>Theater stage</td><td>8–10 m</td><td>Even, face-friendly front wash</td><td>14–25° zoom <a href="@ROOT@/products/wash-light/">wash moving heads</a></td></tr>
+<tr><td>Club DJ booth</td><td>4–6 m</td><td>Aerial beams over the crowd</td><td>2° beam movers, e.g. our <a href="@ROOT@/beam-light/">beam light range</a></td></tr>
+<tr><td>Theater stage</td><td>8–10 m</td><td>Even, face-friendly front wash</td><td>14–25° zoom <a href="@ROOT@/wash-light/">wash moving heads</a></td></tr>
 <tr><td>Live house</td><td>5–7 m</td><td>Punchy mid-air looks plus stage wash</td><td>2–4° beams mixed with 10–20° spots</td></tr>
 <tr><td>Arena</td><td>12–18 m</td><td>Long-throw specials</td><td>2–5° high-output profiles</td></tr>
 <tr><td>Ballroom</td><td>3.5–5 m</td><td>Wall and ceiling wash</td><td>25–40° washes or battens</td></tr>
@@ -499,17 +499,17 @@ function header(prefix, activeSlug) {
       <div class="nav-item"><a class="nav-link" href="${prefix}index.html">Home</a></div>
 
       <div class="nav-item has-mega" data-mega="mega-products">
-        <a class="nav-link" href="${prefix}products.html">Products <span class="caret" aria-hidden="true"></span></a>
+        <span class="nav-link" tabindex="0">Products <span class="caret" aria-hidden="true"></span></span>
         <div class="nav-sub">
-          <a href="${prefix}products/waterproof-light/">Waterproof Light</a>
-          <a href="${prefix}products/beam-light/">Beam Light</a>
-          <a href="${prefix}products/wash-light/">Wash Light</a>
-          <a href="${prefix}products/laser-light/">Laser Light</a>
-          <a href="${prefix}products/kinetic-light/">Kinetic Light</a>
-          <a href="${prefix}products/effect-light/">Effect Light</a>
-          <a href="${prefix}products/par-light/">Par Light</a>
-          <a href="${prefix}products/led-dance-floor/">LED Dance Floor</a>
-          <a href="${prefix}products/led-screen/">LED Screen</a>
+          <a href="${prefix}waterproof-light/">Waterproof Light</a>
+          <a href="${prefix}beam-light/">Beam Light</a>
+          <a href="${prefix}wash-light/">Wash Light</a>
+          <a href="${prefix}laser-light/">Laser Light</a>
+          <a href="${prefix}kinetic-light/">Kinetic Light</a>
+          <a href="${prefix}effect-light/">Effect Light</a>
+          <a href="${prefix}par-light/">Par Light</a>
+          <a href="${prefix}led-dance-floor/">LED Dance Floor</a>
+          <a href="${prefix}led-screen/">LED Screen</a>
         </div>
       </div>
 
@@ -555,21 +555,21 @@ ${CATEGORIES.map((c) => blogLink(c.slug, c.label)).join("\n")}
         <section class="products-menu-panel">
           <p class="products-menu-panel-title">Stage Lights</p>
           <ul class="products-menu-panel-list">
-            <li><a href="${prefix}products/waterproof-light/">Waterproof Light</a></li>
-            <li><a href="${prefix}products/beam-light/">Beam Light</a></li>
-            <li><a href="${prefix}products/wash-light/">Wash Light</a></li>
-            <li><a href="${prefix}products/laser-light/">Laser Light</a></li>
-            <li><a href="${prefix}products/kinetic-light/">Kinetic Light</a></li>
-            <li><a href="${prefix}products/effect-light/">Effect Light</a></li>
-            <li><a href="${prefix}products/par-light/">Par Light</a></li>
+            <li><a href="${prefix}waterproof-light/">Waterproof Light</a></li>
+            <li><a href="${prefix}beam-light/">Beam Light</a></li>
+            <li><a href="${prefix}wash-light/">Wash Light</a></li>
+            <li><a href="${prefix}laser-light/">Laser Light</a></li>
+            <li><a href="${prefix}kinetic-light/">Kinetic Light</a></li>
+            <li><a href="${prefix}effect-light/">Effect Light</a></li>
+            <li><a href="${prefix}par-light/">Par Light</a></li>
           </ul>
         </section>
 
         <section class="products-menu-panel">
           <p class="products-menu-panel-title">Led Panels</p>
           <ul class="products-menu-panel-list">
-            <li><a href="${prefix}products/led-dance-floor/">LED Dance Floor</a></li>
-            <li><a href="${prefix}products/led-screen/">LED Screen</a></li>
+            <li><a href="${prefix}led-dance-floor/">LED Dance Floor</a></li>
+            <li><a href="${prefix}led-screen/">LED Screen</a></li>
           </ul>
         </section>
       </div>
@@ -626,7 +626,6 @@ function footer(prefix) {
       <nav class="footer-col footer-nav-main" aria-label="Footer main links">
         <h5>Main</h5>
         <ul>
-          <li><a href="${prefix}products.html">Products</a></li>
           <li><a href="${prefix}solutions.html">Solutions</a></li>
           <li><a href="${prefix}projects.html">Projects</a></li>
           <li><a href="${prefix}blog.html">Blogs</a></li>

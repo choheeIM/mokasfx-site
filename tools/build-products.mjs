@@ -2,37 +2,38 @@
  * Static product-page generator (no dependencies).
  *
  * Reads the catalog from tools/products.json and compiles it into fully
- * pre-rendered HTML:
- *   site/products.html                          -> "All products" listing, page 1
- *   site/products/page/<n>/index.html           -> "All products" listing, page n
- *   site/products/<slug>/index.html             -> category listing, page 1
- *   site/products/<slug>/page/<n>/index.html    -> category listing, page n
+ * pre-rendered HTML. There is no all-products hub; categories sit at the
+ * site root:
+ *   site/<slug>/index.html             -> category listing, page 1
+ *   site/<slug>/page/<n>/index.html    -> category listing, page n
  *
  * Many-to-many mapping: a product lists every category it belongs to in its
  * `categories` array (first = primary). Category pages, counts,
  * pagination and JSON-LD all derive from that, so a waterproof beam appears
- * on both /products/beam-light/ and /products/waterproof-light/ from one entry.
+ * on both /beam-light/ and /waterproof-light/ from one entry.
  *
  * Every URL carries its own title, meta description, canonical link,
  * rel="prev"/rel="next", breadcrumbs and JSON-LD, and all product cards
  * live in the HTML source, so the catalog is fully indexable without JS.
  *
- * Detail links point at the single flat-par-light-p-12-pulse-1818-x6.html template (P-12
- * PULSE 1818 X6). Only that one real product has a detail page by design;
- * per-product static detail pages arrive with the WordPress theme.
+ * Detail links point at the single hand-written detail page DETAIL_PATH
+ * (P-12 PULSE 1818 X6, /<primary category>/<product slug>/). Only that one
+ * real product has a detail page by design; per-product static detail pages
+ * arrive with the WordPress theme.
  *
  * It also exports tools/products-catalog.csv — the same catalog in a flat
  * format for the later WordPress import (category_slugs is pipe-separated;
  * import only rows with status "real").
  *
- * WARNING: site/products/ and site/products.html are build output. The
- * directory is deleted and recreated on every run — do not keep hand-edited
- * files there.
+ * WARNING: <slug>/index.html and <slug>/page/ are build output, deleted and
+ * recreated on every run. Other files in a category directory (the detail
+ * page) are left alone. Removing a category from products.json does not
+ * delete its old directory — do that by hand.
  *
  * Run from the site directory:  node tools/build-products.mjs
  */
 
-import { mkdirSync, readFileSync, rmSync, unlinkSync, writeFileSync } from "node:fs";
+import { mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -41,7 +42,7 @@ const TOOLS_DIR = dirname(fileURLToPath(import.meta.url));
 
 /**
  * URL base for canonical links and structured data. Empty = root-relative
- * paths ("/products.html"). Set to the absolute origin (e.g.
+ * paths ("/beam-light/"). Set to the absolute origin (e.g.
  * "https://example.com") before production launch.
  */
 const SITE_URL = "";
@@ -62,42 +63,10 @@ for (const p of catalog.products) {
   }
 }
 
-/* All-products order: round-robin across primary categories so the grid
-   mixes fixture types instead of grouping them. Category pages keep the
-   JSON declaration order. */
-function interleaveByPrimaryCategory(products) {
-  const buckets = CATEGORIES.map((c) => products.filter((p) => p.categories[0] === c.slug));
-  const out = [];
-  for (let i = 0; ; i += 1) {
-    let added = false;
-    for (const bucket of buckets) {
-      if (bucket[i]) {
-        out.push(bucket[i]);
-        added = true;
-      }
-    }
-    if (!added) return out;
-  }
-}
-const PRODUCTS = interleaveByPrimaryCategory(catalog.products);
+/** The one hand-written product detail page every card links to. */
+const DETAIL_PATH = "par-light/flat-par-light-p-12-pulse-1818-x6/";
 
-const ALL_LISTING = {
-  slug: "all",
-  label: "All Products",
-  group: "Products",
-  blurb:
-    "Browse stage lights, LED panels and show-ready lighting systems built for tours, clubs, theaters, weddings and permanent installations.",
-  h1: "Professional fixtures for every stage environment",
-  kicker: "MOKA LITE Products",
-  title: "Stage Lighting Products — Beam, Wash, Laser, LED & More | MOKA LITE",
-  titleBase: "Stage Lighting Products",
-  description:
-    "Browse MOKA LITE professional stage lighting products including beam lights, wash lights, lasers, waterproof fixtures, LED dance floors and LED screens.",
-  faqTitle: catalog.allProducts?.faqTitle,
-  faq: catalog.allProducts?.faq,
-};
-
-const productsIn = (slug) => PRODUCTS.filter((p) => p.categories.includes(slug));
+const productsIn = (slug) => catalog.products.filter((p) => p.categories.includes(slug));
 const categoryLabels = (p) => p.categories.map((slug) => categoryOf(slug).label);
 const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
@@ -105,37 +74,25 @@ const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, 
 
 /** Public URL path for a listing page, relative to site root. */
 function urlPathFor(slug, page) {
-  if (slug === "all") return page === 1 ? "products.html" : `products/page/${page}/`;
-  return page === 1 ? `products/${slug}/` : `products/${slug}/page/${page}/`;
-}
-
-/** Filesystem path (relative to site dir) a listing page is written to. */
-function filePathFor(slug, page) {
-  const urlPath = urlPathFor(slug, page);
-  return urlPath.endsWith("/") ? join(urlPath, "index.html") : urlPath;
+  return page === 1 ? `${slug}/` : `${slug}/page/${page}/`;
 }
 
 /** "../" repeated for the directory depth of a root-relative url path. */
-function prefixFor(urlPath) {
-  const dir = urlPath.endsWith("/") ? urlPath.slice(0, -1) : dirname(urlPath);
-  const depth = dir.split("/").filter((seg) => seg && seg !== ".").length;
-  return "../".repeat(depth);
-}
+const prefixFor = (urlPath) => "../".repeat(urlPath.split("/").filter(Boolean).length);
 
 function pageCount(slug) {
-  const total = slug === "all" ? PRODUCTS.length : productsIn(slug).length;
-  return Math.max(1, Math.ceil(total / PAGE_SIZE));
+  return Math.max(1, Math.ceil(productsIn(slug).length / PAGE_SIZE));
 }
 
 /* ------------------------------ partials ------------------------------ */
 
 function header(prefix, activeSlug) {
   const catLinks = CATEGORIES.map(
-    (c) => `          <a href="${prefix}products/${c.slug}/"${c.slug === activeSlug ? ' aria-current="page"' : ""}>${c.label}</a>`
+    (c) => `          <a href="${prefix}${c.slug}/"${c.slug === activeSlug ? ' aria-current="page"' : ""}>${c.label}</a>`
   ).join("\n");
   const megaGroup = (group) =>
     CATEGORIES.filter((c) => c.group === group)
-      .map((c) => `            <li><a href="${prefix}products/${c.slug}/">${c.label}</a></li>`)
+      .map((c) => `            <li><a href="${prefix}${c.slug}/">${c.label}</a></li>`)
       .join("\n");
 
   return `<header class="site-header" id="siteHeader">
@@ -148,7 +105,7 @@ function header(prefix, activeSlug) {
       <div class="nav-item"><a class="nav-link" href="${prefix}index.html">Home</a></div>
 
       <div class="nav-item has-mega" data-mega="mega-products">
-        <a class="nav-link is-active" href="${prefix}products.html">Products <span class="caret" aria-hidden="true"></span></a>
+        <span class="nav-link is-active" tabindex="0">Products <span class="caret" aria-hidden="true"></span></span>
         <div class="nav-sub">
 ${catLinks}
         </div>
@@ -266,7 +223,6 @@ function footer(prefix) {
       <nav class="footer-col footer-nav-main" aria-label="Footer main links">
         <h5>Main</h5>
         <ul>
-          <li><a href="${prefix}products.html">Products</a></li>
           <li><a href="${prefix}solutions.html">Solutions</a></li>
           <li><a href="${prefix}projects.html">Projects</a></li>
           <li><a href="${prefix}blog.html">Blogs</a></li>
@@ -292,7 +248,7 @@ function footer(prefix) {
 }
 
 function productCard(prefix, product) {
-  const detail = `${prefix}flat-par-light-p-12-pulse-1818-x6.html`;
+  const detail = `${prefix}${DETAIL_PATH}`;
   const labels = categoryLabels(product).join(" · ");
   return `<article class="product-card" itemscope itemtype="https://schema.org/Product">
             <a class="product-card-media" href="${detail}" aria-label="View ${esc(product.name)}">
@@ -306,8 +262,8 @@ function productCard(prefix, product) {
           </article>`;
 }
 
-/** Optional FAQ below the grid, on every page of that listing: a category's
- *  `faq` or the hub's `allProducts.faq` in products.json. Markup, styling
+/** Optional FAQ below the grid, on every page of that listing: the
+ *  category's `faq` in products.json. Markup, styling
  *  and reveal animation match the home FAQ (index.html #faq); listings
  *  without `faq` render nothing. */
 function faqSection(listing) {
@@ -392,42 +348,28 @@ const breadcrumbLd = (items) => ({
 function listingPage(listing, page) {
   const slug = listing.slug;
   const totalPages = pageCount(slug);
-  const items = (slug === "all" ? PRODUCTS : productsIn(slug)).slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE);
-  const totalItems = slug === "all" ? PRODUCTS.length : productsIn(slug).length;
+  const items = productsIn(slug).slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE);
+  const totalItems = productsIn(slug).length;
 
   const urlPath = urlPathFor(slug, page);
   const prefix = prefixFor(urlPath);
   const canonical = `${SITE_URL}/${urlPath}`;
 
-  const title = page === 1 ? listing.title : `${listing.titleBase || listing.label} — Page ${page} | MOKA LITE`;
+  const title = page === 1 ? listing.title : `${listing.label} — Page ${page} | MOKA LITE`;
   const description = page === 1 ? listing.description : `${listing.description} Page ${page} of ${totalPages}.`;
 
   const rangeStart = (page - 1) * PAGE_SIZE + 1;
   const rangeEnd = Math.min(page * PAGE_SIZE, totalItems);
   const countText = totalItems ? `Showing ${rangeStart}-${rangeEnd} of ${totalItems} products` : "0 products";
 
-  const crumbs =
-    slug === "all"
-      ? [
-          { name: "Home", path: "index.html" },
-          ...(page === 1 ? [{ name: "Products" }] : [{ name: "Products", path: "products.html" }, { name: `Page ${page}` }]),
-        ]
-      : [
-          { name: "Home", path: "index.html" },
-          { name: "Products", path: "products.html" },
-          ...(page === 1 ? [{ name: listing.label }] : [{ name: listing.label, path: `products/${slug}/` }, { name: `Page ${page}` }]),
-        ];
+  const crumbs = [
+    { name: "Home", path: "index.html" },
+    ...(page === 1 ? [{ name: listing.label }] : [{ name: listing.label, path: urlPathFor(slug, 1) }, { name: `Page ${page}` }]),
+  ];
   const crumbsLd = [
     { name: "Home", url: `${SITE_URL}/` },
-    { name: "Products", url: `${SITE_URL}/products.html` },
-    ...(slug === "all"
-      ? page === 1
-        ? []
-        : [{ name: `Page ${page}`, url: canonical }]
-      : [
-          { name: listing.label, url: `${SITE_URL}/products/${slug}/` },
-          ...(page === 1 ? [] : [{ name: `Page ${page}`, url: canonical }]),
-        ]),
+    { name: listing.label, url: `${SITE_URL}/${urlPathFor(slug, 1)}` },
+    ...(page === 1 ? [] : [{ name: `Page ${page}`, url: canonical }]),
   ];
 
   const relLinks = [
@@ -440,15 +382,6 @@ function listingPage(listing, page) {
   const gridContent = items.length
     ? cards
     : `<p class="products-empty">This category is being updated — <a href="${prefix}contact.html#inquiry">ask us for the current lineup</a>.</p>`;
-
-  const legacyRedirect =
-    slug === "all" && page === 1
-      ? `<script>(function(){var m={waterproof:"waterproof-light",beam:"beam-light",wash:"wash-light",laser:"laser-light",kinetic:"kinetic-light",effect:"effect-light",par:"par-light","led-dance":"led-dance-floor","led-screen":"led-screen"};var c=new URLSearchParams(location.search).get("cat");if(c&&m[c])location.replace("products/"+m[c]+"/"+location.hash);})();</script>`
-      : "";
-
-  // Category pages get a compact hero so products are visible sooner when
-  // switching between categories; the "all products" hub keeps the full one.
-  const heroClass = slug === "all" ? "products-page-hero" : "products-page-hero products-page-hero--compact";
 
   const ld = jsonLd([
     breadcrumbLd(crumbsLd),
@@ -469,7 +402,7 @@ function listingPage(listing, page) {
             name: p.name,
             description: p.description,
             image: `${SITE_URL}/${encodeURI(p.image)}`,
-            url: `${SITE_URL}/flat-par-light-p-12-pulse-1818-x6.html`,
+            url: `${SITE_URL}/${DETAIL_PATH}`,
             brand: { "@type": "Brand", name: "MOKA LITE" },
             category: categoryLabels(p),
           },
@@ -492,7 +425,6 @@ ${relLinks}
 <meta property="og:description" content="${description}">
 <meta property="og:url" content="${canonical}">
 <link rel="stylesheet" href="${prefix}assets/css/style.css">
-${legacyRedirect}
 ${ld}
 </head>
 <body>
@@ -501,12 +433,12 @@ ${ld}
 ${header(prefix, slug)}
 
 <main>
-  <section class="${heroClass}" aria-labelledby="products-page-title">
+  <section class="products-page-hero" aria-labelledby="products-page-title">
     <img src="${prefix}assets/img/product-hero.JPG" alt="MOKA LITE ${listing.label} fixtures on stage">
     <div class="products-page-hero-overlay"></div>
     <div class="container products-page-hero-content">
-      <p class="products-page-kicker">${listing.kicker || `MOKA LITE ${listing.group}`}</p>
-      <h1 id="products-page-title">${listing.h1 || listing.label}</h1>
+      <p class="products-page-kicker">MOKA LITE ${listing.group}</p>
+      <h1 id="products-page-title">${listing.label}</h1>
       <p>${listing.blurb}</p>
     </div>
   </section>
@@ -539,10 +471,12 @@ ${faq ? `<script src="${prefix}assets/js/components/faq-reveal.js"></script>\n` 
 
 /* -------------------------------- build -------------------------------- */
 
-// Everything under products/ plus products.html is generated output — wipe
-// first so removed products/categories never leave stale pages behind.
-rmSync(join(SITE_DIR, "products"), { recursive: true, force: true });
-unlinkSync(join(SITE_DIR, "products.html"));
+// Wipe the generated listing pages first so a shrinking category never
+// leaves stale pages behind; the hand-written detail page stays.
+for (const c of CATEGORIES) {
+  rmSync(join(SITE_DIR, c.slug, "index.html"), { force: true });
+  rmSync(join(SITE_DIR, c.slug, "page"), { recursive: true, force: true });
+}
 
 const written = [];
 function emit(relPath, content) {
@@ -552,21 +486,19 @@ function emit(relPath, content) {
   written.push(relPath);
 }
 
-const listings = [ALL_LISTING, ...CATEGORIES.map((c) => ({ ...c, h1: c.label, kicker: `MOKA LITE ${c.group}` }))];
-
-for (const listing of listings) {
+for (const listing of CATEGORIES) {
   const totalPages = pageCount(listing.slug);
   for (let page = 1; page <= totalPages; page += 1) {
-    emit(filePathFor(listing.slug, page), listingPage(listing, page));
+    emit(join(urlPathFor(listing.slug, page), "index.html"), listingPage(listing, page));
   }
 }
 
 // Sitemap covering every paginated catalog URL.
 const today = new Date().toISOString().slice(0, 10);
-const sitemapUrls = listings.flatMap((listing) =>
+const sitemapUrls = CATEGORIES.flatMap((listing) =>
   Array.from({ length: pageCount(listing.slug) }, (_, i) => ({
     loc: `${SITE_URL}/${urlPathFor(listing.slug, i + 1)}`,
-    priority: listing.slug === "all" ? (i === 0 ? "0.9" : "0.7") : i === 0 ? "0.8" : "0.6",
+    priority: i === 0 ? "0.8" : "0.6",
   }))
 );
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
@@ -591,7 +523,7 @@ emit("sitemap-products.xml", sitemap);
 const csvEscape = (value) => (/[",\n]/.test(value) ? `"${value.replace(/"/g, '""')}"` : value);
 const csvRows = [
   ["id", "name", "status", "primary_category_slug", "category_slugs", "category_labels", "group", "image", "description"],
-  ...PRODUCTS.map((p) => {
+  ...catalog.products.map((p) => {
     const primary = categoryOf(p.categories[0]);
     return [
       p.id,

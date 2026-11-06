@@ -1651,7 +1651,7 @@ hr { border: 0; border-top: 1px solid var(--c-line); margin: 0; }
 /* Products collection page */
 .products-page-hero {
   position: relative;
-  min-height: 72vh;
+  min-height: 40vh;
   display: flex;
   align-items: flex-end;
   overflow: hidden;
@@ -1676,8 +1676,8 @@ hr { border: 0; border-top: 1px solid var(--c-line); margin: 0; }
 .products-page-hero-content {
   position: relative;
   z-index: 1;
-  padding-top: calc(var(--header-h) + var(--sp-24));
-  padding-bottom: var(--sp-16);
+  padding-top: calc(var(--header-h) + var(--sp-16));
+  padding-bottom: var(--sp-10);
 }
 .products-page-kicker {
   display: inline-flex;
@@ -1695,17 +1695,17 @@ hr { border: 0; border-top: 1px solid var(--c-line); margin: 0; }
   background: var(--c-accent);
 }
 .products-page-hero h1 {
-  max-width: 13ch;
+  max-width: 16ch;
   margin-top: var(--sp-5);
-  font-size: clamp(42px, 6vw, 78px);
+  font-size: clamp(34px, 4.6vw, 56px);
   line-height: .98;
   letter-spacing: -0.02em;
 }
 .products-page-hero p:last-child {
   max-width: 64ch;
-  margin-top: var(--sp-6);
+  margin-top: var(--sp-4);
   color: rgba(255,255,255,.78);
-  font-size: var(--fs-18);
+  font-size: var(--fs-16);
   line-height: 1.75;
 }
 .products-collection {
@@ -1880,35 +1880,6 @@ hr { border: 0; border-top: 1px solid var(--c-line); margin: 0; }
   opacity: .36;
 }
 
-/* Compact hero for category listing pages (hub keeps the full hero) */
-.products-page-hero.products-page-hero--compact {
-  min-height: 40vh;
-}
-.products-page-hero--compact .products-page-hero-content {
-  padding-top: calc(var(--header-h) + var(--sp-16));
-  padding-bottom: var(--sp-10);
-}
-.products-page-hero--compact h1 {
-  max-width: 16ch;
-  font-size: clamp(34px, 4.6vw, 56px);
-}
-.products-page-hero--compact .products-page-hero-content p:last-child {
-  margin-top: var(--sp-4);
-  font-size: var(--fs-16);
-}
-@media (max-width: 720px) {
-  .products-page-hero.products-page-hero--compact {
-    min-height: 40svh;
-  }
-  .products-page-hero--compact .products-page-hero-content {
-    padding-top: calc(var(--header-h) + var(--sp-10));
-    padding-bottom: var(--sp-8);
-  }
-  .products-page-hero--compact h1 {
-    font-size: 34px;
-  }
-}
-
 /* Breadcrumbs (static catalog pages) */
 .breadcrumbs {
   padding: var(--sp-5) 0 0;
@@ -1939,7 +1910,6 @@ hr { border: 0; border-top: 1px solid var(--c-line); margin: 0; }
 .breadcrumbs [aria-current="page"] { color: var(--c-text); }
 
 @media (max-width: 1100px) {
-  .products-page-hero { min-height: 68vh; }
   .products-collection-layout {
     grid-template-columns: 1fr;
     gap: var(--sp-8);
@@ -1972,18 +1942,15 @@ hr { border: 0; border-top: 1px solid var(--c-line); margin: 0; }
 }
 @media (max-width: 720px) {
   .products-page-hero {
-    min-height: 72svh;
+    min-height: 40svh;
   }
   .products-page-hero-content {
-    padding-top: calc(var(--header-h) + var(--sp-16));
-    padding-bottom: var(--sp-12);
+    padding-top: calc(var(--header-h) + var(--sp-10));
+    padding-bottom: var(--sp-8);
   }
   .products-page-hero h1 {
     max-width: 10ch;
     font-size: 44px;
-  }
-  .products-page-hero p:last-child {
-    font-size: var(--fs-15);
   }
   /* Phones: 2-up grid; square media, compact body, the media link carries
      the tap target so the text link drops out. */

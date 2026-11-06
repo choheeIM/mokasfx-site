@@ -7,12 +7,10 @@ const data = JSON.parse(readFileSync(join(SITE, "tools/products.json"), "utf8"))
 const PAGE = 12;
 let fail = 0;
 
-const urlPathFor = (slug, page) =>
-  slug === "all" ? (page === 1 ? "products.html" : `products/page/${page}/index.html`)
-                 : (page === 1 ? `products/${slug}/index.html` : `products/${slug}/page/${page}/index.html`);
+const urlPathFor = (slug, page) => (page === 1 ? `${slug}/index.html` : `${slug}/page/${page}/index.html`);
 
-const listings = ["all", ...data.categories.map((c) => c.slug)];
-const totalIn = (slug) => (slug === "all" ? data.products.length : data.products.filter((p) => p.categories.includes(slug)).length);
+const listings = data.categories.map((c) => c.slug);
+const totalIn = (slug) => data.products.filter((p) => p.categories.includes(slug)).length;
 
 for (const slug of listings) {
   const total = totalIn(slug);
@@ -40,12 +38,12 @@ const spot = [
   ["moka-pulse-1818-x6", "PULSE 1818 X6", ["par-light"]],
 ];
 for (const [, name, cats] of spot) {
-  for (const c of data.categories.map((c) => c.slug)) {
+  for (const c of listings) {
     const present = readFileSync(join(SITE, urlPathFor(c, 1)), "utf8").includes(`itemprop="name">${name}<`);
     const should = cats.includes(c);
     if (present !== should) { console.log("MAPPING", name, c, "present:", present, "should:", should); fail = 1; }
   }
 }
 
-console.log(fail ? "FAILED" : `ALL CHECKS PASSED — ${data.products.length} products, ${listings.length - 1} categories, counts/pagination/mapping consistent`);
+console.log(fail ? "FAILED" : `ALL CHECKS PASSED — ${data.products.length} products, ${listings.length} categories, counts/pagination/mapping consistent`);
 process.exit(fail);

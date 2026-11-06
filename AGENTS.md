@@ -16,11 +16,11 @@
 
    | 生成器 | 数据来源 | 生成的页面 |
    | --- | --- | --- |
-   | `node tools/build-products.mjs` | `tools/products.json` | `products.html`、`products/` 整个目录、`sitemap-products.xml`、`tools/products-catalog.csv` |
+   | `node tools/build-products.mjs` | `tools/products.json` | 根目录下每个分类的 `<分类slug>/index.html` 和 `<分类slug>/page/`（如 `beam-light/`）、`sitemap-products.xml`、`tools/products-catalog.csv` |
    | `node tools/build-blog.mjs` | 脚本内的文章列表和 `POST_CONTENT` | `blog.html`、`projects.html`、`projects/page/`、`technical-guides.html`、`blog/beam-angle-selection/`、`sitemap-blog.xml`、`tools/blog-catalog.csv` |
 
    要改这些页面，就改生成器的模板或数据，然后重新运行。`build-products.mjs` 运行后再跑 `node tools/verify-products.mjs`。
-   `projects/banquet-hall-lighting-new-york/index.html` 是手写页面，可以直接改。
+   `projects/banquet-hall-lighting-new-york/index.html` 和产品详情页 `par-light/flat-par-light-p-12-pulse-1818-x6/index.html` 是手写页面，可以直接改。
 6. **不准为了让某个页面好看去改主题仓库里的 CSS/JS。** 主题里的样式只能通过主题仓库的 `docs/tasks/sync-reference.md` 从这里同步过去。
 
 ## 2. 改样式时不能改坏的东西
