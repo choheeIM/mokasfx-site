@@ -1357,7 +1357,6 @@ hr { border: 0; border-top: 1px solid var(--c-line); margin: 0; }
 /* 关于页 */
 .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-12); align-items: center; padding: var(--sp-12) 0; }
 .about-grid .visual { aspect-ratio: 4 / 3; border-radius: var(--radius-lg); border: 1px solid var(--c-line); background: linear-gradient(135deg, #1f1f1f, #0a0a0a); position: relative; overflow: hidden; }
-.about-grid .visual::before { content: ""; position: absolute; inset: 0; background: radial-gradient(circle at 30% 30%, rgba(255,198,0,.3), transparent 60%); }
 .value-grid { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: var(--sp-5); margin-top: var(--sp-10); }
 .value-card { background: var(--c-bg-soft); border: 1px solid var(--c-line); border-radius: var(--radius-lg); padding: var(--sp-6); }
 .value-card .num { color: var(--c-accent); font-size: var(--fs-24); font-weight: 700; }
@@ -2880,6 +2879,31 @@ img.partner-card-media {
 .inquiry-copy {
   max-width: 560px;
 }
+/* Contact page: the photo fills the column so its bottom lines up with the form */
+.inquiry-copy:has(.inquiry-photo) {
+  align-self: stretch;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+.inquiry-photo {
+  position: relative;
+  flex: 1 1 auto;
+  align-self: stretch;
+  min-height: 180px;
+  margin: var(--sp-8) 0 0;
+  border: 1px solid var(--c-line);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+}
+/* absolute so the image's own height never makes the column taller than the form */
+.inquiry-photo img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
 .inquiry-copy h2 {
   margin-top: var(--sp-4);
   font-size: clamp(30px, 3.5vw, 48px);
@@ -3101,6 +3125,8 @@ html:has(.inquiry-modal[open]) {
     grid-template-columns: 1fr;
     gap: var(--sp-8);
   }
+  /* single column: there is no gap beside the form to fill */
+  .inquiry-photo { display: none; }
   .inquiry-form,
   .inquiry-modal {
     padding: var(--sp-6);
@@ -4104,7 +4130,6 @@ html:has(.inquiry-modal[open]) {
 }
 
 /* ============================ ABOUT PAGE ============================ */
-.about-grid .visual.has-photo::before { z-index: 1; pointer-events: none; }
 .about-grid .visual img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .about-grid .copy p { color: var(--c-text-mute); font-size: var(--fs-15); line-height: 1.75; margin-top: var(--sp-4); }
 .about-grid .copy .inquiry-points { margin-top: var(--sp-6); }
