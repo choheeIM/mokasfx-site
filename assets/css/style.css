@@ -1133,7 +1133,7 @@ hr { border: 0; border-top: 1px solid var(--c-line); margin: 0; }
 }
 .strip h2 { font-size: var(--fs-40); letter-spacing: -0.02em; }
 .strip p { color: var(--c-text-mute); margin-top: var(--sp-4); max-width: 56ch; }
-.strip .actions { display: flex; gap: var(--sp-3); margin-top: var(--sp-6); }
+.strip .actions { display: flex; flex-wrap: wrap; gap: var(--sp-3); margin-top: var(--sp-6); }
 
 .site-footer {
   margin-top: 0;
@@ -1383,7 +1383,7 @@ hr { border: 0; border-top: 1px solid var(--c-line); margin: 0; }
   .detail { grid-template-columns: 1fr; }
   .about-grid { grid-template-columns: 1fr; }
   .contact-grid { grid-template-columns: 1fr; }
-  .strip { grid-template-columns: 1fr; }
+  .strip { grid-template-columns: minmax(0, 1fr); gap: 0; }
   .mega-inner { grid-template-columns: 1fr; }
   .mega-grid { grid-template-columns: repeat(2, 1fr); }
   .nav-search { display: inline-flex; align-items: center; justify-content: center; width: 38px; height: 38px; padding: 0; border: 1px solid var(--c-line); border-radius: var(--radius); color: var(--c-text-mute); background: var(--c-bg-soft); cursor: pointer; transition: border-color .2s var(--ease), color .2s var(--ease); }
@@ -1444,6 +1444,8 @@ hr { border: 0; border-top: 1px solid var(--c-line); margin: 0; }
   .footer-main { grid-template-columns: 1fr; gap: var(--sp-8); }
   .strip { padding: var(--sp-8); }
   .strip h2 { font-size: var(--fs-28); }
+  /* the WhatsApp label is wider than the card on 360px phones */
+  .strip .btn { flex: 1 1 auto; height: auto; min-height: 44px; padding-block: var(--sp-2); white-space: normal; text-align: center; }
   .hero h1 { font-size: 40px; }
   .detail .specs { grid-template-columns: 1fr; }
   .contact-form .row-2 { grid-template-columns: 1fr; }
