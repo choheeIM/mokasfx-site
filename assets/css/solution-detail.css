@@ -201,7 +201,7 @@
   background: var(--bg-1);
 }
 .sd-fit-key {
-  font-size: 12px; font-weight: 600;
+  font-size: 13px; font-weight: 600;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--text-muted);
@@ -374,7 +374,7 @@
   margin: calc(-1 * var(--sp-4)) 0 var(--sp-6);
   padding-left: 16px;
   border-left: 2px solid var(--accent);
-  font-size: 14px;
+  font-size: 16px;
   line-height: 1.6;
   color: var(--text);
 }
@@ -547,8 +547,8 @@
 .sd-zone-headtext small {
   display: block;
   margin-top: 3px;
-  font-size: 15px;
-  font-weight: 400;
+  font-size: 17px;
+  font-weight: 300;
   line-height: 1.5;
   color: var(--text);
 }
@@ -751,8 +751,8 @@
   stroke-linecap: round;
   stroke-linejoin: round;
 }
-.sd-todo-item h3 { margin: 0 0 6px; font-size: 16px; font-weight: 600; color: var(--text); }
-.sd-todo-item p { margin: 0; font-size: 15px; line-height: 1.6; color: var(--text); }
+.sd-todo-item h3 { margin: 0 0 6px; font-size: 18px; font-weight: 600; color: var(--text); }
+.sd-todo-item p { margin: 0; font-size: 16px; line-height: 1.6; color: var(--text); }
 
 /* ---------- cases ---------- */
 /* Linked project cards in a native scroll-snap row: two per view (one on
@@ -839,7 +839,7 @@
   position: relative;
   margin: 0 0 10px;
   padding-left: 30px;
-  font-size: 17px;
+  font-size: 18px;
   font-weight: 600;
   line-height: 1.45;
   color: var(--text);
@@ -856,7 +856,7 @@
 .sd-faq-item p {
   margin: 0;
   padding-left: 30px;
-  font-size: 14px;
+  font-size: 17px;
   line-height: 1.6;
   color: #b8b8b8;
 }
@@ -883,11 +883,11 @@
 .sd-hero-audience { font-size: 16px; }
 .sd-zone-assumption { font-size: 16px; }
 .sd-config-list li { font-size: 15px; }
-.sd-zone-headtext small { font-size: 15px; }
+.sd-zone-headtext small { font-size: 17px; }
 .sd-zone-detail dd { font-size: 16px; }
 .sd-zone-note { font-size: 16px; }
 .sd-case-meta { font-size: 15px; }
-.sd-faq-item p { font-size: 16px; }
+.sd-faq-item p { font-size: 17px; }
 
 /* ---------- reveal on scroll ---------- */
 .sd-reveal {
