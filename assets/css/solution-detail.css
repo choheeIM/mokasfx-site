@@ -861,6 +861,8 @@
   color: #b8b8b8;
 }
 .sd-faq-item p strong { color: var(--accent); font-weight: 600; }
+.sd-faq-item:hover p,
+.sd-faq-item:hover p strong { color: #fff; }
 
 /* ---------- mid-page CTA band ---------- */
 .sd-cta-band-wrap { padding: 0 0 var(--sp-20); }

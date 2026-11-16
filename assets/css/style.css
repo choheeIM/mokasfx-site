@@ -2842,6 +2842,8 @@ img.partner-card-media {
   color: var(--c-text-mute);
 }
 .home-faq-item p strong { color: var(--c-accent); font-weight: 600; }
+.home-faq-item:hover p,
+.home-faq-item:hover p strong { color: #fff; }
 
 /* Same FAQ under the product listing grids; the collection section above
    already supplies the gap, so skip the second .section top padding. */
