@@ -252,10 +252,15 @@
   line-height: 1.7;
 }
 
-/* ---------- MOKA scope: fixed photo background, dark overlay (desktop only) ---------- */
+/* ---------- MOKA scope: per-case photo background (--pjd-scope-bg), dark overlay (desktop only) ---------- */
 .pjd-section--scope {
   position: relative;
-  background: url("../img/projects/wedding-hall.webp") center / cover no-repeat fixed;
+  background: var(--c-bg-3);
+  background-image: var(--pjd-scope-bg, none);
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
 }
 .pjd-section--scope::before {
   /* dark veil keeps white text readable while the photo stays visible */
