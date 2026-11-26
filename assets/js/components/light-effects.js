@@ -130,12 +130,17 @@
             scrollLightMask.style.setProperty("--scroll-spot-y", `${(textRect.top + textRect.height * 0.42).toFixed(1)}px`);
           }
 
-          const grow = clamp((pinProgress - 0.88) / 0.52);
+          // No static hold: every scroll step visibly changes the spot.
+          // Focus (first ~40%): it widens slowly (15 -> ~30vmax) while the rim
+          // fades. Open: it accelerates to full size, and the mask only fades
+          // over the last 25% so the opening itself is seen. smooth-scroll.js
+          // holds the wheel at the pin start (spot snapped on, full rim).
+          const grow = pinProgress * (0.1 + 0.9 * pinProgress);
           const spotSize = flashlightMin + (flashlightMax - flashlightMin) * grow;
-          const warm = 0.38 * (1 - clamp((grow - 0.85) / 0.35));
-          const rim = 0.55 * (1 - clamp((grow - 0.5) / 0.3));
+          const warm = 0.38 * (1 - clamp((pinProgress - 0.6) / 0.3));
+          const rim = 0.55 * (1 - clamp(pinProgress / 0.4));
           const featherScale = 0.35 + grow * 0.75;
-          const maskOpacity = 1 - clamp((pinProgress - 0.86) / 0.14);
+          const maskOpacity = 1 - clamp((pinProgress - 0.75) / 0.25);
           setMask(maskOpacity, spotSize, featherScale, warm, rim);
         };
 

@@ -710,7 +710,7 @@ hr { border: 0; border-top: 1px solid var(--c-line); margin: 0; }
 /* Categories light stage: pinned flashlight reveal */
 .categories-light-stage {
   position: relative;
-  height: calc(100vh + 120vh);
+  height: calc(100vh + 70vh);
 }
 /* Overlap the hero stage by one viewport so the section is pinned at the top
    the moment the hero blackout completes — no dead-black travel distance. */
