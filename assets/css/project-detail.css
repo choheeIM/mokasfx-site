@@ -156,12 +156,11 @@
   max-width: 76ch;
   margin: 0 auto;
 }
-.pjd-story p {
+/* Type sits on the blocks, not the box: 76ch stays measured at body size. */
+.pjd-story > * {
   font-size: var(--fs-16);
   line-height: 1.8;
-  margin: 0;
 }
-.pjd-story p + p { margin-top: var(--sp-4); }
 
 /* ---------- needs & considerations ---------- */
 .pjd-need-grid {
@@ -397,12 +396,14 @@
 /* ---------- project result ---------- */
 .pjd-result { text-align: center; }
 .pjd-result .pjd-section-head { margin-bottom: 0; }
-.pjd-result p {
+.pjd-result .rich-text {
   max-width: 72ch;
   margin: var(--sp-5) auto 0;
   font-size: var(--fs-16);
   line-height: 1.8;
 }
+/* Centred copy: keep list markers next to their text. */
+.pjd-result .rich-text :is(ul, ol) { padding-left: 0; list-style-position: inside; }
 .pjd-result-mark {
   display: block;
   width: 56px;

@@ -17,7 +17,6 @@
       const inquiryForms = Array.from(document.querySelectorAll('[data-inquiry-form]'));
       if (inquiryForms.length) {
         const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-        const phonePattern = /^\+?[0-9][0-9\s().-]{6,}$/;
 
         const setFeedback = (form, type, message) => {
           const feedback = form.querySelector('[data-form-feedback]');
@@ -54,8 +53,6 @@
             message = field.dataset.errorRequired || 'Please complete this field.';
           } else if (field.type === 'email' && value && !emailPattern.test(value)) {
             message = field.dataset.errorFormat || 'Please enter a valid email address.';
-          } else if (field.type === 'tel' && value && !phonePattern.test(value)) {
-            message = field.dataset.errorFormat || 'Please enter a valid phone number.';
           }
           setFieldError(field, message);
           return !message;

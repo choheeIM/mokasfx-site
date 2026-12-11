@@ -6,6 +6,7 @@
 <title>Solutions - MOKA LITE Stage Lighting Applications</title>
 <meta name="description" content="Explore MOKA LITE stage lighting solutions by application: performance stages, multipurpose venues, nightlife spaces and outdoor show environments.">
 <link rel="stylesheet" href="assets/css/style.css">
+<script src="assets/js/components/cookie-consent.js"></script>
 <noscript><style>.solution-item{opacity:1 !important;transform:none !important}</style></noscript>
 </head>
 <body>
@@ -118,7 +119,7 @@
         <div class="mega-feature-copy">
           <p class="mega-feature-title">Have Any Questions?</p>
           <p>Experts in modern stage lighting &mdash; tell us about your venue.</p>
-          <a class="feature-cta" href="contact.html#inquiry">Get Free Quote <span aria-hidden="true">&rarr;</span></a>
+          <a class="feature-cta" href="solutions.html">Explore Lighting Solutions <span aria-hidden="true">&rarr;</span></a>
         </div>
         <img class="mega-feature-img" src="assets/img/solutions/solutions-performance.jpg" alt="Concert stage with blue lighting beams" width="1200" height="840" decoding="async">
       </div>
@@ -270,8 +271,8 @@
 
     <div class="inquiry-field row-2">
       <div class="field-control">
-        <label for="modal-inquiry-phone">Phone <span class="required" aria-hidden="true">*</span></label>
-        <input id="modal-inquiry-phone" name="phone" type="tel" autocomplete="tel" placeholder="(+xx)" required data-error-required="Please enter your phone number." data-error-format="Use an international phone format, for example +86 189 9881 8260.">
+        <label for="modal-inquiry-phone">Phone <span class="required" aria-hidden="true">*</span> <span class="field-hint">(enter / to skip)</span></label>
+        <input id="modal-inquiry-phone" name="phone" type="text" autocomplete="tel" placeholder="(+xx)" required data-error-required="Please enter your phone number, or / to skip.">
         <p class="field-error" data-error-for="phone"></p>
       </div>
       <div class="field-control">
@@ -340,9 +341,25 @@
 
     <div class="footer-bottom">
       <div>MOKA LITE LTD. &copy; 2026. All Rights Reserved</div>
+      <button class="footer-cookie-btn" type="button" data-cookie-open hidden>Cookie Settings</button>
     </div>
   </div>
 </footer>
+<section class="cookie-consent" data-cookie-consent aria-label="Cookie consent" hidden>
+  <p class="cookie-consent-text">We use cookies to understand how visitors use our site and to measure our ads. Accept all, reject all, or choose below. See our <a href="privacy.html">Privacy Policy</a>.</p>
+  <fieldset class="cookie-consent-prefs" data-cookie-prefs hidden>
+    <legend class="visually-hidden">Cookie preferences</legend>
+    <label><input type="checkbox" checked disabled> Necessary</label>
+    <label><input type="checkbox" data-cookie-category="analytics"> Analytics</label>
+    <label><input type="checkbox" data-cookie-category="marketing"> Marketing</label>
+  </fieldset>
+  <div class="cookie-consent-actions">
+    <button class="btn btn-primary" type="button" data-cookie-action="reject">Reject all</button>
+    <button class="btn btn-ghost" type="button" data-cookie-action="prefs">Preferences</button>
+    <button class="btn btn-ghost" type="button" data-cookie-action="save" hidden>Save choices</button>
+    <button class="btn btn-primary" type="button" data-cookie-action="accept">Accept all</button>
+  </div>
+</section>
 <script src="assets/js/core/utils.js"></script>
 <script src="assets/js/core/site.js"></script>
 <script src="assets/js/forms/inquiry-form.js"></script>

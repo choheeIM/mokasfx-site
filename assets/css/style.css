@@ -158,6 +158,31 @@ hr { border: 0; border-top: 1px solid var(--c-line); margin: 0; }
 .section { padding: var(--sp-20) 0; }
 .muted { color: var(--c-text-mute); }
 
+/* Copy from rich-text fields (paragraphs, lists, quotes, links). Type and
+   colour come from the section's own rule on the wrapper; this spaces the
+   blocks and restores what the reset strips. Colours inherit or use the
+   accent only as a marker, so it reads on dark and light sections. */
+.rich-text > * + * { margin-top: var(--sp-4); }
+.rich-text ul { list-style: disc; padding-left: 1.25em; }
+.rich-text ol { list-style: decimal; padding-left: 1.5em; }
+.rich-text li + li { margin-top: var(--sp-2); }
+.rich-text li::marker { color: var(--c-accent); }
+.rich-text blockquote {
+  margin-inline: 0;
+  margin-bottom: 0;
+  padding-left: var(--sp-4);
+  border-left: 2px solid var(--c-accent);
+  font-style: italic;
+}
+.rich-text > blockquote:first-child { margin-top: 0; }
+.rich-text a {
+  text-decoration: underline;
+  text-decoration-color: var(--c-accent);
+  text-underline-offset: 3px;
+}
+.rich-text a:hover { text-decoration-thickness: 2px; }
+.rich-text strong { font-weight: 600; }
+
 .btn {
   display: inline-flex; align-items: center; justify-content: center; gap: var(--sp-2);
   height: 44px; padding: 0 var(--sp-6);
@@ -669,7 +694,7 @@ hr { border: 0; border-top: 1px solid var(--c-line); margin: 0; }
   margin-top: var(--sp-5);
   max-width: none;
 }
-.factory-intro-text p {
+.factory-intro-text .rich-text {
   color: var(--c-text-mute);
   font-size: var(--fs-15);
   margin-top: var(--sp-8);
@@ -1017,12 +1042,16 @@ hr { border: 0; border-top: 1px solid var(--c-line); margin: 0; }
   left: 0;
   right: 0;
   z-index: 2;
+  /* The full-stage layer sits above the heading; only the cards take clicks,
+     so "Explore all solutions" stays reachable. */
+  pointer-events: none;
 }
 .solution-featured.is-live .solution-stack-card {
   position: absolute;
   top: 0;
   left: var(--sp-6);
   right: var(--sp-6);
+  pointer-events: auto;
   height: auto;
   min-height: 0;
   border-radius: 24px;
@@ -1290,12 +1319,80 @@ hr { border: 0; border-top: 1px solid var(--c-line); margin: 0; }
 }
 .footer-bottom {
   display: flex;
+  flex-wrap: wrap;
   justify-content: center;
+  gap: var(--sp-2) var(--sp-5);
   padding-top: var(--sp-5);
   color: var(--c-text-dim);
   font-size: var(--fs-12);
 }
+.footer-cookie-btn {
+  padding: 0;
+  font-size: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.footer-cookie-btn:hover { color: var(--c-text); }
+.footer-cookie-btn[hidden] { display: none; }
 .socials { display: flex; gap: var(--sp-2); }
+
+/* ---------- cookie consent banner (cookie-consent.js) ---------- */
+.cookie-consent {
+  position: fixed;
+  right: var(--sp-4);
+  bottom: var(--sp-4);
+  z-index: 150;
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-4);
+  width: min(400px, calc(100% - 2 * var(--sp-4)));
+  padding: var(--sp-5) var(--sp-6);
+  border: 1px solid var(--c-line);
+  border-radius: var(--radius-lg);
+  background: var(--c-bg-3);
+  box-shadow: var(--shadow-2);
+  font-size: var(--fs-14);
+}
+.cookie-consent[hidden],
+.cookie-consent [hidden] { display: none; }
+.cookie-consent-text {
+  color: var(--c-text-mute);
+  line-height: 1.6;
+}
+.cookie-consent-text a {
+  color: var(--c-text);
+  text-decoration: underline;
+  text-decoration-color: var(--c-accent);
+  text-underline-offset: 3px;
+}
+.cookie-consent-prefs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--sp-5);
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.cookie-consent-prefs label {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-2);
+  min-height: 44px;
+  cursor: pointer;
+}
+.cookie-consent-prefs input {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--c-accent);
+}
+/* Reject and Accept share the first row at equal weight; Preferences / Save
+   choices drops below at full width. */
+.cookie-consent-actions { display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-3); }
+.cookie-consent-actions [data-cookie-action="prefs"],
+.cookie-consent-actions [data-cookie-action="save"] { grid-column: 1 / -1; order: 1; }
+@media (max-width: 600px) {
+  .cookie-consent { padding: var(--sp-4); }
+}
 
 /* ============================================================
    子页面通用样式
@@ -2835,16 +2932,15 @@ img.partner-card-media {
   top: 0; font-weight: 700;
   color: var(--c-accent);
 }
-.home-faq-item p {
-  margin: 0;
+.home-faq-item .rich-text {
   padding-left: 30px;
   font-size: 16px;
   line-height: 1.75;
   color: var(--c-text-mute);
 }
-.home-faq-item p strong { color: var(--c-accent); font-weight: 600; }
-.home-faq-item:hover p,
-.home-faq-item:hover p strong { color: #fff; }
+.home-faq-item .rich-text strong { color: var(--c-accent); font-weight: 600; }
+.home-faq-item:hover .rich-text,
+.home-faq-item:hover .rich-text strong { color: #fff; }
 
 /* Same FAQ under the product listing grids; the collection section above
    already supplies the gap, so skip the second .section top padding. */
@@ -2967,6 +3063,10 @@ img.partner-card-media {
   margin-bottom: 8px;
   color: var(--c-text);
   font-size: var(--fs-13); font-weight: 600;
+}
+.inquiry-form label .field-hint {
+  color: var(--c-text-mute);
+  font-weight: 400;
 }
 .required {
   color: var(--c-accent);
@@ -4155,7 +4255,9 @@ html:has(.inquiry-modal[open]) {
   .about-grid--stretch .visual { aspect-ratio: auto; }
 }
 .about-grid .copy h2 { margin-top: var(--sp-3); font-size: clamp(28px, 3.4vw, var(--fs-40)); letter-spacing: -0.02em; }
-.about-grid .copy p { color: var(--c-text-mute); font-size: var(--fs-15); line-height: 1.75; margin-top: var(--sp-4); }
+.about-grid .copy p,
+.about-grid .copy .rich-text { color: var(--c-text-mute); font-size: var(--fs-15); line-height: 1.75; }
+.about-grid .copy p { margin-top: var(--sp-4); }
 .about-grid .copy strong, .value-card strong { color: var(--c-text); font-weight: 600; }
 .about-grid .copy .inquiry-points { margin-top: var(--sp-6); }
 .about-grid .actions { display: flex; flex-wrap: wrap; gap: var(--sp-3); margin-top: var(--sp-8); }

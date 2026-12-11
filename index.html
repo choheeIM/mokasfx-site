@@ -5,7 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>MOKA LITE — Professional Stage Lighting</title>
 <meta name="description" content="MOKA LITE provides stage lighting solutions, system design and equipment for stages, clubs, halls and entertainment venues worldwide. Discuss your project.">
-<link rel="stylesheet" href="assets/css/style.css?v=42">
+<link rel="stylesheet" href="assets/css/style.css?v=43">
+<script src="assets/js/components/cookie-consent.js"></script>
 <script>/* The homepage opens at the top: the hero light-show transition only makes sense when scrolled through organically, and a restored mid-page position would land inside it. */if ("scrollRestoration" in history) history.scrollRestoration = "manual";</script>
 <noscript><style>.blog-overview-panel[hidden]{display:block;margin-top:var(--sp-10)}</style></noscript>
 </head>
@@ -135,7 +136,7 @@
         <div class="mega-feature-copy">
           <p class="mega-feature-title">Have Any Questions?</p>
           <p>Experts in modern stage lighting &mdash; tell us about your venue.</p>
-          <a class="feature-cta" href="contact.html#inquiry">Explore Lighting Solutions <span aria-hidden="true">&rarr;</span></a>
+          <a class="feature-cta" href="solutions.html">Explore Lighting Solutions <span aria-hidden="true">&rarr;</span></a>
         </div>
         <img class="mega-feature-img" src="assets/img/solutions/solutions-performance.jpg" alt="Concert stage with blue lighting beams" width="1200" height="840" decoding="async">
       </div>
@@ -175,7 +176,7 @@
       <div class="factory-intro-text">
         <span class="eyebrow">About MOKA Lite</span>
         <h2>Stage Lighting Solution &amp; Equipment Supplier</h2>
-        <p>MOKA LITE is an experienced stage lighting solution supplier and a stage lighting equipment supplier, serving indoor stage, nightclubs, lounge bar, banquet halls, hotels, and other entertainment venues worldwide. Our goal is to help clients create lighting solutions tailored to their space, atmosphere, visual goals, and budget — bringing happiness to every space through lighting.</p>
+        <div class="rich-text"><p>MOKA LITE is an experienced stage lighting solution supplier and a stage lighting equipment supplier, serving indoor stage, nightclubs, lounge bar, banquet halls, hotels, and other entertainment venues worldwide. Our goal is to help clients create lighting solutions tailored to their space, atmosphere, visual goals, and budget — bringing happiness to every space through lighting.</p></div>
         <div class="factory-intro-actions">
           <a class="btn btn-primary" href="contact.html" data-inquiry-modal-open aria-haspopup="dialog">Request a Quote</a>
           <a class="btn btn-ghost" href="about.html">Explore MOKA LITE</a>
@@ -564,32 +565,32 @@
     <div class="home-faq">
       <div class="home-faq-item home-reveal" style="--i:0">
         <h3>Do you provide lighting design or only equipment?</h3>
-        <p>We provide both. MOKA LITE supports lighting design, fixture selection, system configuration, equipment supply, and technical support.</p>
+        <div class="rich-text"><p>We provide both. MOKA LITE supports lighting design, fixture selection, system configuration, equipment supply, and technical support.</p></div>
       </div>
 
       <div class="home-faq-item home-reveal" style="--i:1">
         <h3>What information is needed for a lighting solution?</h3>
-        <p>Venue dimensions, stage size, mounting height, venue type, required effects, project schedule, drawings, and budget are helpful.</p>
+        <div class="rich-text"><p>Venue dimensions, stage size, mounting height, venue type, required effects, project schedule, drawings, and budget are helpful.</p></div>
       </div>
 
       <div class="home-faq-item home-reveal" style="--i:2">
         <h3>Can I purchase equipment without a complete lighting design?</h3>
-        <p>Yes. Existing equipment lists and specifications can also be supplied directly.</p>
+        <div class="rich-text"><p>Yes. Existing equipment lists and specifications can also be supplied directly.</p></div>
       </div>
 
       <div class="home-faq-item home-reveal" style="--i:3">
         <h3>What types of projects do you support?</h3>
-        <p>Livehouses, events, clubs, banquet halls, wedding halls, nightclubs, and other entertainment lighting applications. Contact us if you have a stage lighting project or need a customized lighting solution.</p>
+        <div class="rich-text"><p>Livehouses, events, clubs, banquet halls, wedding halls, nightclubs, and other entertainment lighting applications. Contact us if you have a stage lighting project or need a customized lighting solution.</p></div>
       </div>
 
       <div class="home-faq-item home-reveal" style="--i:4">
         <h3>How long does a typical project take?</h3>
-        <p>A typical project takes about one month before delivery. The actual timeline depends on project complexity and approval speed.</p>
+        <div class="rich-text"><p>A typical project takes about one month before delivery. The actual timeline depends on project complexity and approval speed.</p></div>
       </div>
 
       <div class="home-faq-item home-reveal" style="--i:5">
         <h3>How long do you provide after-sales support?</h3>
-        <p>We provide one year of after-sales support for supplied lighting equipment.</p>
+        <div class="rich-text"><p>We provide one year of after-sales support for supplied lighting equipment.</p></div>
       </div>
     </div>
   </div>
@@ -625,8 +626,8 @@
 
     <div class="inquiry-field row-2">
       <div class="field-control">
-        <label for="modal-inquiry-phone">Phone <span class="required" aria-hidden="true">*</span></label>
-        <input id="modal-inquiry-phone" name="phone" type="tel" autocomplete="tel" placeholder="(+xx)" required data-error-required="Please enter your phone number." data-error-format="Use an international phone format, for example +86 189 9881 8260.">
+        <label for="modal-inquiry-phone">Phone <span class="required" aria-hidden="true">*</span> <span class="field-hint">(enter / to skip)</span></label>
+        <input id="modal-inquiry-phone" name="phone" type="text" autocomplete="tel" placeholder="(+xx)" required data-error-required="Please enter your phone number, or / to skip.">
         <p class="field-error" data-error-for="phone"></p>
       </div>
       <div class="field-control">
@@ -695,9 +696,25 @@
 
     <div class="footer-bottom">
       <div>MOKA LITE LTD. &copy; 2026. All Rights Reserved</div>
+      <button class="footer-cookie-btn" type="button" data-cookie-open hidden>Cookie Settings</button>
     </div>
   </div>
 </footer>
+<section class="cookie-consent" data-cookie-consent aria-label="Cookie consent" hidden>
+  <p class="cookie-consent-text">We use cookies to understand how visitors use our site and to measure our ads. Accept all, reject all, or choose below. See our <a href="privacy.html">Privacy Policy</a>.</p>
+  <fieldset class="cookie-consent-prefs" data-cookie-prefs hidden>
+    <legend class="visually-hidden">Cookie preferences</legend>
+    <label><input type="checkbox" checked disabled> Necessary</label>
+    <label><input type="checkbox" data-cookie-category="analytics"> Analytics</label>
+    <label><input type="checkbox" data-cookie-category="marketing"> Marketing</label>
+  </fieldset>
+  <div class="cookie-consent-actions">
+    <button class="btn btn-primary" type="button" data-cookie-action="reject">Reject all</button>
+    <button class="btn btn-ghost" type="button" data-cookie-action="prefs">Preferences</button>
+    <button class="btn btn-ghost" type="button" data-cookie-action="save" hidden>Save choices</button>
+    <button class="btn btn-primary" type="button" data-cookie-action="accept">Accept all</button>
+  </div>
+</section>
 <script src="assets/js/core/utils.js"></script>
 <script src="assets/js/core/site.js"></script>
 <script src="assets/js/forms/inquiry-form.js"></script>

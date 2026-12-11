@@ -853,16 +853,15 @@
   top: 0; font-weight: 700;
   color: var(--accent);
 }
-.sd-faq-item p {
-  margin: 0;
+.sd-faq-item .rich-text {
   padding-left: 30px;
   font-size: 17px;
   line-height: 1.6;
   color: #b8b8b8;
 }
-.sd-faq-item p strong { color: var(--accent); font-weight: 600; }
-.sd-faq-item:hover p,
-.sd-faq-item:hover p strong { color: #fff; }
+.sd-faq-item .rich-text strong { color: var(--accent); font-weight: 600; }
+.sd-faq-item:hover .rich-text,
+.sd-faq-item:hover .rich-text strong { color: #fff; }
 
 /* ---------- mid-page CTA band ---------- */
 .sd-cta-band-wrap { padding: 0 0 var(--sp-20); }
@@ -889,7 +888,7 @@
 .sd-zone-detail dd { font-size: 16px; }
 .sd-zone-note { font-size: 16px; }
 .sd-case-meta { font-size: 15px; }
-.sd-faq-item p { font-size: 17px; }
+.sd-faq-item .rich-text { font-size: 17px; }
 
 /* ---------- reveal on scroll ---------- */
 .sd-reveal {

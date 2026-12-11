@@ -590,7 +590,7 @@ ${CATEGORIES.map((c) => blogLink(c.slug, c.label)).join("\n")}
         <div class="mega-feature-copy">
           <p class="mega-feature-title">Have Any Questions?</p>
           <p>Experts in modern stage lighting &mdash; tell us about your venue.</p>
-          <a class="feature-cta" href="${prefix}contact.html#inquiry">Get Free Quote <span aria-hidden="true">&rarr;</span></a>
+          <a class="feature-cta" href="${prefix}solutions.html">Explore Lighting Solutions <span aria-hidden="true">&rarr;</span></a>
         </div>
         <img class="mega-feature-img" src="${prefix}assets/img/solutions/solutions-performance.jpg" alt="Concert stage with blue lighting beams" width="1200" height="840" decoding="async">
       </div>
@@ -645,9 +645,25 @@ function footer(prefix) {
 
     <div class="footer-bottom">
       <div>MOKA LITE LTD. &copy; 2026. All Rights Reserved</div>
+      <button class="footer-cookie-btn" type="button" data-cookie-open hidden>Cookie Settings</button>
     </div>
   </div>
-</footer>`;
+</footer>
+<section class="cookie-consent" data-cookie-consent aria-label="Cookie consent" hidden>
+  <p class="cookie-consent-text">We use cookies to understand how visitors use our site and to measure our ads. Accept all, reject all, or choose below. See our <a href="${prefix}privacy.html">Privacy Policy</a>.</p>
+  <fieldset class="cookie-consent-prefs" data-cookie-prefs hidden>
+    <legend class="visually-hidden">Cookie preferences</legend>
+    <label><input type="checkbox" checked disabled> Necessary</label>
+    <label><input type="checkbox" data-cookie-category="analytics"> Analytics</label>
+    <label><input type="checkbox" data-cookie-category="marketing"> Marketing</label>
+  </fieldset>
+  <div class="cookie-consent-actions">
+    <button class="btn btn-primary" type="button" data-cookie-action="reject">Reject all</button>
+    <button class="btn btn-ghost" type="button" data-cookie-action="prefs">Preferences</button>
+    <button class="btn btn-ghost" type="button" data-cookie-action="save" hidden>Save choices</button>
+    <button class="btn btn-primary" type="button" data-cookie-action="accept">Accept all</button>
+  </div>
+</section>`;
 }
 
 /** Banner: centered breadcrumb, title, accent divider and intro paragraph. */
@@ -866,6 +882,7 @@ ${relLinks}
 <meta property="og:url" content="${canonical}">
 <meta property="og:image" content="${SITE_URL}/${encodeURI(items[0].image)}">
 <link rel="stylesheet" href="${prefix}assets/css/style.css?v=${CSS_VERSION}">${noscript}
+<script src="${prefix}assets/js/components/cookie-consent.js"></script>
 ${ld}
 </head>
 <body>
@@ -917,6 +934,7 @@ function redirectPage(relPath, target) {
 <link rel="canonical" href="${SITE_URL}/${target}">
 <meta http-equiv="refresh" content="0; url=${href}">
 <link rel="stylesheet" href="${prefix}assets/css/style.css?v=${CSS_VERSION}">
+<script src="${prefix}assets/js/components/cookie-consent.js"></script>
 </head>
 <body>
 <main class="blog-redirect">
@@ -1018,6 +1036,7 @@ ${tocItems.map((item) => `      <li><a href="#${item.id}">${item.text}</a></li>`
 <meta property="og:image" content="${SITE_URL}/${encodeURI(post.image)}">
 <meta property="article:published_time" content="${post.date}">
 <link rel="stylesheet" href="${prefix}assets/css/style.css?v=${CSS_VERSION}">
+<script src="${prefix}assets/js/components/cookie-consent.js"></script>
 ${ld}
 </head>
 <body>
