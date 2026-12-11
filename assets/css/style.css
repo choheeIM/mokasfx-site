@@ -1091,7 +1091,6 @@ hr { border: 0; border-top: 1px solid var(--c-line); margin: 0; }
    each a 16:9 panel. home.js leaves .is-live off at this width, so these
    styles also cover the no-JS fallback. */
 @media (max-width: 720px) {
-  .solution-stage-head .sec-head { flex-direction: column; align-items: flex-start; gap: var(--sp-4); }
   .solution-stack { display: grid; gap: var(--sp-5); padding: 0 var(--sp-4); }
   .solution-stack-card {
     position: relative;
@@ -1118,6 +1117,8 @@ hr { border: 0; border-top: 1px solid var(--c-line); margin: 0; }
 /* ============================================================
    横幅条幅 + 页脚
    ============================================================ */
+/* CTA card: heading + actions on the left, copy in the right column,
+   vertically centered across both rows */
 .strip {
   position: relative;
   background: linear-gradient(120deg, #1f1f1f 0%, #0d0d0d 100%);
@@ -1125,7 +1126,7 @@ hr { border: 0; border-top: 1px solid var(--c-line); margin: 0; }
   border-radius: var(--radius-lg);
   padding: var(--sp-12);
   overflow: hidden;
-  display: grid; grid-template-columns: 1.2fr .8fr; gap: var(--sp-10); align-items: center;
+  display: grid; grid-template-columns: 1.2fr .8fr; column-gap: var(--sp-10); align-items: center;
 }
 .strip::before {
   content: ""; position: absolute; right: -10%; top: -40%; width: 480px; height: 480px;
@@ -1133,7 +1134,7 @@ hr { border: 0; border-top: 1px solid var(--c-line); margin: 0; }
   filter: blur(20px); pointer-events: none;
 }
 .strip h2 { font-size: var(--fs-40); letter-spacing: -0.02em; }
-.strip p { color: var(--c-text-mute); margin-top: var(--sp-4); max-width: 56ch; }
+.strip p { grid-column: 2; grid-row: 1 / span 2; position: relative; color: var(--c-text-mute); max-width: 56ch; }
 .strip .actions { display: flex; flex-wrap: wrap; gap: var(--sp-3); margin-top: var(--sp-6); }
 
 .site-footer {
@@ -1357,7 +1358,7 @@ hr { border: 0; border-top: 1px solid var(--c-line); margin: 0; }
 
 /* 关于页 */
 .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-12); align-items: center; padding: var(--sp-12) 0; }
-.about-grid .visual { aspect-ratio: 4 / 3; border-radius: var(--radius-lg); border: 1px solid var(--c-line); background: linear-gradient(135deg, #1f1f1f, #0a0a0a); position: relative; overflow: hidden; }
+.about-grid .visual { margin: 0; aspect-ratio: 4 / 3; border-radius: var(--radius-lg); border: 1px solid var(--c-line); background: linear-gradient(135deg, #1f1f1f, #0a0a0a); position: relative; overflow: hidden; }
 .value-grid { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: var(--sp-5); margin-top: var(--sp-10); }
 .value-card { background: var(--c-bg-soft); border: 1px solid var(--c-line); border-radius: var(--radius-lg); padding: var(--sp-6); }
 .value-card .num { color: var(--c-accent); font-size: var(--fs-24); font-weight: 700; }
@@ -1384,7 +1385,8 @@ hr { border: 0; border-top: 1px solid var(--c-line); margin: 0; }
   .detail { grid-template-columns: 1fr; }
   .about-grid { grid-template-columns: 1fr; }
   .contact-grid { grid-template-columns: 1fr; }
-  .strip { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .strip { grid-template-columns: minmax(0, 1fr); }
+  .strip p { grid-column: auto; grid-row: auto; margin-top: var(--sp-4); }
   .mega-inner { grid-template-columns: 1fr; }
   .mega-grid { grid-template-columns: repeat(2, 1fr); }
   .nav-search { display: inline-flex; align-items: center; justify-content: center; width: 38px; height: 38px; padding: 0; border: 1px solid var(--c-line); border-radius: var(--radius); color: var(--c-text-mute); background: var(--c-bg-soft); cursor: pointer; transition: border-color .2s var(--ease), color .2s var(--ease); }
@@ -1438,6 +1440,7 @@ hr { border: 0; border-top: 1px solid var(--c-line); margin: 0; }
 @media (max-width: 720px) {
   .hero { padding: var(--sp-16) 0; }
   .section { padding: var(--sp-16) 0; }
+  .sec-head { flex-direction: column; align-items: flex-start; gap: var(--sp-4); }
   .cat-grid, .card-grid.cols-3, .card-grid.cols-4 { grid-template-columns: 1fr; }
   .card-grid.cols-2 { grid-template-columns: 1fr; }
   .value-grid { grid-template-columns: 1fr; }
@@ -1445,8 +1448,6 @@ hr { border: 0; border-top: 1px solid var(--c-line); margin: 0; }
   .footer-main { grid-template-columns: 1fr; gap: var(--sp-8); }
   .strip { padding: var(--sp-8); }
   .strip h2 { font-size: var(--fs-28); }
-  /* the WhatsApp label is wider than the card on 360px phones */
-  .strip .btn { flex: 1 1 auto; height: auto; min-height: 44px; padding-block: var(--sp-2); white-space: normal; text-align: center; }
   .hero h1 { font-size: 40px; }
   .detail .specs { grid-template-columns: 1fr; }
   .contact-form .row-2 { grid-template-columns: 1fr; }
@@ -3659,37 +3660,34 @@ html:has(.inquiry-modal[open]) {
   grid-template-columns: repeat(5, 1fr);
   gap: 20px;
 }
-/* connecting workflow line behind the step numbers */
-.sd-process::before {
-  content: "";
-  position: absolute;
-  top: 30px;
-  left: 6%;
-  right: 6%;
-  height: 2px;
-  background: linear-gradient(90deg,
-    transparent 0,
-    rgba(255, 255, 255, 0.85) 18%,
-    rgba(255, 255, 255, 0.85) 82%,
-    transparent 100%);
-  box-shadow: 0 0 12px rgba(255, 255, 255, 0.2);
-}
 .sd-process-step {
   position: relative;
   padding: 0 4px;
 }
-.sd-process-step::after {
+/* connector from this step's number to the next one: a separate segment with
+   a gap at both circles (circle = 4px padding + 49px; next circle starts after
+   the 20px column gap + 4px padding), fading from accent to a soft arrowhead */
+.sd-process-step::before {
   content: "";
   position: absolute;
   top: 24px;
-  right: -17px;
-  width: 12px;
-  height: 12px;
-  border-top: 2px solid rgba(255, 255, 255, 0.85);
-  border-right: 2px solid rgba(255, 255, 255, 0.85);
-  transform: rotate(45deg);
-  opacity: 0.9;
+  left: 65px;
+  right: -12px;
+  height: 1px;
+  background: linear-gradient(90deg, rgba(255, 198, 0, 0.75), rgba(255, 255, 255, 0.22));
 }
+.sd-process-step::after {
+  content: "";
+  position: absolute;
+  top: 20.5px;
+  right: -12px;
+  width: 8px;
+  height: 8px;
+  border-top: 1.5px solid rgba(255, 255, 255, 0.45);
+  border-right: 1.5px solid rgba(255, 255, 255, 0.45);
+  transform: rotate(45deg);
+}
+.sd-process-step:last-child::before,
 .sd-process-step:last-child::after { display: none; }
 .sd-process-num {
   position: relative;
@@ -3718,7 +3716,7 @@ html:has(.inquiry-modal[open]) {
 
 @media (max-width: 1280px) {
   .sd-process { grid-template-columns: repeat(3, 1fr); row-gap: 32px; }
-  .sd-process::before,
+  .sd-process-step::before,
   .sd-process-step::after { display: none; }
 }
 @media (max-width: 640px) {
@@ -4135,8 +4133,30 @@ html:has(.inquiry-modal[open]) {
 }
 
 /* ============================ ABOUT PAGE ============================ */
+/* Hero: stage photo cropped to the standard page-header height, dimmed toward
+   the copy on the left; the yellow page-header glow is dropped here */
+.about-hero::before { display: none; }
+.about-hero-media {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  object-fit: cover; object-position: center 45%; opacity: .6; pointer-events: none;
+  -webkit-mask-image: linear-gradient(90deg, rgba(0,0,0,.25) 0%, rgba(0,0,0,.5) 40%, #000 80%);
+  mask-image: linear-gradient(90deg, rgba(0,0,0,.25) 0%, rgba(0,0,0,.5) 40%, #000 80%);
+}
+.about-hero > .container { position: relative; z-index: 1; }
+@media (max-width: 720px) {
+  /* copy spans the full width on phones, so dim the photo evenly */
+  .about-hero-media { opacity: .22; -webkit-mask-image: none; mask-image: none; }
+}
+
 .about-grid .visual img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+/* Two-column layout: the photo column takes the text column's height (cropped, never distorted) */
+@media (min-width: 1101px) {
+  .about-grid--stretch { align-items: stretch; }
+  .about-grid--stretch .visual { aspect-ratio: auto; }
+}
+.about-grid .copy h2 { margin-top: var(--sp-3); font-size: clamp(28px, 3.4vw, var(--fs-40)); letter-spacing: -0.02em; }
 .about-grid .copy p { color: var(--c-text-mute); font-size: var(--fs-15); line-height: 1.75; margin-top: var(--sp-4); }
+.about-grid .copy strong, .value-card strong { color: var(--c-text); font-weight: 600; }
 .about-grid .copy .inquiry-points { margin-top: var(--sp-6); }
 .about-grid .actions { display: flex; flex-wrap: wrap; gap: var(--sp-3); margin-top: var(--sp-8); }
 .value-card .btn-link { display: inline-flex; margin-top: var(--sp-4); font-size: var(--fs-13); }
@@ -4146,10 +4166,71 @@ html:has(.inquiry-modal[open]) {
 @media (max-width: 720px) {
   .about-grid { gap: var(--sp-8); padding: var(--sp-8) 0; }
 }
-.about-scope { grid-template-columns: repeat(2, minmax(0,1fr)); max-width: 900px; }
+
+/* Milestones: one rail that brightens toward "Today", diamond node per year */
+.about-timeline {
+  position: relative; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin-top: var(--sp-12); border-top: 1px solid var(--c-line-2);
+}
+.about-timeline::before {
+  content: ""; position: absolute; left: 0; right: 0; top: -1px; height: 2px;
+  background: linear-gradient(90deg, rgba(255,198,0,0) 0%, rgba(255,198,0,.35) 45%, var(--c-accent) 100%);
+}
+.about-timeline-item { position: relative; padding: var(--sp-8) var(--sp-6) 0 0; }
+.about-timeline-item::before {
+  content: ""; position: absolute; left: 0; top: -7px; width: 12px; height: 12px;
+  border: 2px solid var(--c-accent); background: var(--c-bg); transform: rotate(45deg);
+}
+.about-timeline-item:last-child::before { background: var(--c-accent); box-shadow: 0 0 16px rgba(255,198,0,.6); }
+.about-timeline-year {
+  display: block; font-size: var(--fs-40); font-weight: 800; line-height: 1; letter-spacing: -0.02em;
+  color: transparent; -webkit-text-stroke: 1px rgba(255,255,255,.55);
+}
+.about-timeline-item:last-child .about-timeline-year { color: var(--c-accent); -webkit-text-stroke: 0; }
+.about-timeline-item h3 { margin-top: var(--sp-4); font-size: var(--fs-16); }
+.about-timeline-item p { margin-top: var(--sp-2); color: var(--c-text-mute); font-size: var(--fs-14); line-height: 1.6; }
+@media (max-width: 720px) {
+  .about-timeline { grid-template-columns: 1fr; gap: var(--sp-8); margin-left: 6px; border-top: 0; border-left: 1px solid var(--c-line-2); }
+  .about-timeline::before {
+    left: -1px; right: auto; top: 0; bottom: 0; width: 2px; height: auto;
+    background: linear-gradient(180deg, rgba(255,198,0,0) 0%, rgba(255,198,0,.35) 45%, var(--c-accent) 100%);
+  }
+  .about-timeline-item { padding: 0 0 0 var(--sp-6); }
+  .about-timeline-item::before { left: -7px; top: 6px; }
+  .about-timeline-year { font-size: var(--fs-32); }
+}
+
+/* "Difference" list: no cards, accent check mark per item */
+.about-checklist { display: grid; gap: var(--sp-6); margin-top: var(--sp-8); }
+.about-checklist li { position: relative; padding-left: var(--sp-8); }
+.about-checklist li::before {
+  content: ""; position: absolute; left: 2px; top: .3em; width: 14px; height: 8px;
+  border-left: 2px solid var(--c-accent); border-bottom: 2px solid var(--c-accent); transform: rotate(-45deg);
+}
+.about-checklist h3 { font-size: var(--fs-18); }
+.about-grid .about-checklist p { margin-top: var(--sp-2); }
+
+/* "What we deliver": stage photo fading into the page, frosted cards on top */
+.about-deliver { position: relative; overflow: hidden; }
+.about-deliver-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .32; pointer-events: none; }
+.about-deliver::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(180deg, var(--c-bg) 0%, rgba(27,27,27,0) 18%, rgba(27,27,27,0) 82%, var(--c-bg) 100%);
+}
+.about-deliver > .container { position: relative; z-index: 1; }
+.about-scope { grid-template-columns: repeat(2, minmax(0,1fr)); }
+.about-scope .value-card {
+  padding: var(--sp-8); background: rgba(24,24,24,.82); border-color: rgba(255,255,255,.08);
+  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+}
 @media (max-width: 720px) {
   .about-scope { grid-template-columns: 1fr; }
+  .about-scope .value-card { padding: var(--sp-6); }
 }
+
+/* Project gallery: carousel (project-detail.css) spans the full content width
+   so it lines up with the left-aligned heading */
+.about-gallery .pjd-gallery { max-width: none; }
 
 /* Empty-category state on product listing pages (cleared lineups) */
 .products-empty {

@@ -413,6 +413,7 @@
 }
 
 /* ---------- gallery carousel ---------- */
+/* Also used on the dark About page (outside .pjd-main): pjd tokens fall back to site tokens */
 .pjd-gallery {
   position: relative;
   max-width: 1080px;
@@ -422,7 +423,7 @@
   position: relative;
   overflow: hidden;
   border-radius: var(--radius-lg);
-  border: 1px solid var(--pjd-line);
+  border: 1px solid var(--pjd-line, var(--c-line));
   aspect-ratio: 16 / 9;
   background: #101010;
   box-shadow: 0 18px 44px rgba(0, 0, 0, 0.1);
@@ -494,7 +495,7 @@
   cursor: pointer;
   transition: transform .25s var(--ease), background .25s var(--ease);
 }
-.pjd-gallery-dot:hover { background: var(--pjd-mute); }
+.pjd-gallery-dot:hover { background: var(--pjd-mute, var(--c-text-mute)); }
 .pjd-gallery-dot.is-active {
   background: var(--c-accent);
   transform: scale(1.35);
@@ -503,7 +504,7 @@
   font-size: var(--fs-13);
   font-weight: 700;
   letter-spacing: 0.1em;
-  color: var(--pjd-mute);
+  color: var(--pjd-mute, var(--c-text-mute));
   min-width: 52px;
   text-align: right;
   font-variant-numeric: tabular-nums;
