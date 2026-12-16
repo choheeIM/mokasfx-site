@@ -2942,9 +2942,10 @@ img.partner-card-media {
 .home-faq-item:hover .rich-text,
 .home-faq-item:hover .rich-text strong { color: #fff; }
 
-/* Same FAQ under the product listing grids; the collection section above
-   already supplies the gap, so skip the second .section top padding. */
-.products-faq-section { padding-top: 0; }
+/* Same FAQ under the product listing grids and the solutions catalog; the
+   section above already supplies the gap, so skip the second .section top padding. */
+.products-faq-section,
+.solutions-faq-section { padding-top: 0; }
 
 .home-reveal {
   opacity: 0;

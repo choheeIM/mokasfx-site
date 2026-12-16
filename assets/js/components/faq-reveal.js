@@ -1,5 +1,6 @@
 /* FAQ reveal on scroll for pages that reuse the home FAQ markup (product
-   category listings). Same behaviour as the FAQ block in pages/home.js. */
+   category listings, solutions archive). Same behaviour as the FAQ block in
+   pages/home.js. */
 (function () {
   "use strict";
 
