@@ -317,7 +317,7 @@
   cursor: not-allowed;
   box-shadow: none;
 }
-.pjd-equip-btn[hidden] { display: none; }
+.pjd-equip-btn[hidden], .pjd-equip-card[hidden] { display: none; }
 .pjd-equip-btn--prev { left: -23px; }
 .pjd-equip-btn--next { right: -23px; }
 .pjd-equip-card {
