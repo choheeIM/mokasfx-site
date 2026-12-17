@@ -2763,7 +2763,7 @@ hr { border: 0; border-top: 1px solid var(--c-line); margin: 0; }
   margin-bottom: var(--sp-10);
 }
 .partners-head h2 {
-  max-width: 18ch;
+  max-width: 25ch;
   margin-top: var(--sp-4);
   font-size: clamp(30px, 3.5vw, 48px);
   line-height: 1.04;
