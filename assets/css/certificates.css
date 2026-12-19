@@ -48,7 +48,7 @@
   border-top: 1px solid #e2e0da;
 }
 .cert-product:first-child { border-top: 0; padding-top: 24px; }
-.cert-product-media { position: sticky; top: 96px; }
+.cert-product-media { position: sticky; top: 96px; margin: 0; }
 .cert-product-media img {
   display: block;
   width: 100%;
@@ -63,12 +63,21 @@
 .cert-product h2 { margin: 0 0 6px; font-size: var(--fs-24); color: #141413; }
 .cert-product .cert-product-sub { margin: 0 0 24px; color: #55534e; max-width: 56ch; }
 
+/* native scroll-snap row: 3 docs per view; JS adds arrows only when it overflows */
+.cert-doc-slider { position: relative; }
 .cert-doc-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  display: flex;
   gap: 16px;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
 }
+.cert-doc-slider.is-enhanced .cert-doc-grid { scrollbar-width: none; }
+.cert-doc-slider.is-enhanced .cert-doc-grid::-webkit-scrollbar { display: none; }
 .cert-doc {
+  flex: 0 0 calc((100% - 32px) / 3);
+  min-width: 0;
+  scroll-snap-align: start;
   border: 1px solid #e2e0da;
   border-radius: var(--radius, 10px);
   background: #fff;
@@ -76,6 +85,25 @@
   display: flex;
   flex-direction: column;
 }
+.cert-doc-nav {
+  position: absolute;
+  /* centred on the 3/4 scan frame (caption body sits below it) */
+  top: calc(50% - 90px);
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: rgba(29, 29, 27, 0.72);
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  cursor: pointer;
+  z-index: 2;
+  transition: background 0.25s, color 0.25s;
+}
+.cert-doc-nav:hover { background: #141413; color: #FFC600; }
+.cert-doc-prev { left: 6px; }
+.cert-doc-next { right: 6px; }
 .cert-doc-frame {
   aspect-ratio: 3 / 4;
   display: flex;
@@ -149,9 +177,6 @@
 @media (max-width: 720px) {
   /* swipeable certificate carousel: image frame on top, caption below */
   .cert-doc-grid {
-    display: flex;
-    overflow-x: auto;
-    scroll-snap-type: x mandatory;
     gap: 12px;
     margin: 0 calc(-1 * var(--sp-6));
     padding: 0 var(--sp-6) 8px;
@@ -159,6 +184,7 @@
   }
   .cert-doc-grid::-webkit-scrollbar { display: none; }
   .cert-doc { flex: 0 0 76%; scroll-snap-align: center; }
+  .cert-doc-nav { display: none; }
   .cert-doc-frame { aspect-ratio: 3 / 4; }
   .cert-request { padding: 28px 24px; }
 }

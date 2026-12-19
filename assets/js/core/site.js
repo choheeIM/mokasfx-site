@@ -136,6 +136,37 @@
         }
       });
     }
+
+    // ----- Certificate docs: arrows page the native scroll-snap row -----
+    document.querySelectorAll(".cert-doc-slider").forEach((slider) => {
+      const grid = slider.querySelector(".cert-doc-grid");
+      const prev = slider.querySelector(".cert-doc-prev");
+      const next = slider.querySelector(".cert-doc-next");
+      if (!grid || !prev || !next) return;
+      slider.classList.add("is-enhanced");
+      // arrows only when the docs don't fit (3 per view; more than 3 overflows)
+      const update = () => {
+        const overflow = grid.scrollWidth - grid.clientWidth >= 2;
+        prev.hidden = next.hidden = !overflow;
+        slider.classList.toggle("has-arrows", overflow);
+      };
+      // one page = as many whole cards as are visible; wraps around at either end
+      const go = (dir) => {
+        const card = grid.firstElementChild;
+        const gap = parseFloat(getComputedStyle(grid).columnGap) || 0;
+        const step = card ? card.offsetWidth + gap : grid.clientWidth;
+        const perView = Math.max(1, Math.floor((grid.clientWidth + gap + 1) / step));
+        const max = grid.scrollWidth - grid.clientWidth;
+        let left = grid.scrollLeft + dir * step * perView;
+        if (dir > 0 && grid.scrollLeft >= max - 2) left = 0;
+        if (dir < 0 && grid.scrollLeft <= 2) left = max;
+        grid.scrollTo({ left, behavior: reduceMotion ? "auto" : "smooth" });
+      };
+      prev.addEventListener("click", () => go(-1));
+      next.addEventListener("click", () => go(1));
+      window.addEventListener("resize", update);
+      update();
+    });
   });
 })();
 
